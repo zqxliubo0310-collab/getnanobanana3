@@ -59,6 +59,8 @@ def head(title, desc, canon, head_extra="", og="assets/img/og.jpg"):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 {head_extra}
+<script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
