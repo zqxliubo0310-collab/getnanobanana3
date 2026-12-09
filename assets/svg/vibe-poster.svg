@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1060" width="800" height="1060" role="img" aria-label="VIBE minimalist fashion magazine cover">
+  <defs>
+    <!-- Studio Backdrop Lighting -->
+    <radialGradient id="studio-backdrop-grad" cx="50%" cy="38%" r="65%" fx="50%" fy="32%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="52%" stop-color="#F5F3EE" />
+      <stop offset="100%" stop-color="#E3DFD6" />
+    </radialGradient>
+
+    <!-- Studio Vignette / Floor Depth -->
+    <linearGradient id="studio-floor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECE8DF" stop-opacity="0" />
+      <stop offset="100%" stop-color="#D5CFC3" stop-opacity="0.55" />
+    </linearGradient>
+
+    <!-- Oversized Coat #1626C7 Cobalt Blue Shading -->
+    <linearGradient id="coat-main-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#2234DE" />
+      <stop offset="35%" stop-color="#1626C7" />
+      <stop offset="78%" stop-color="#111EA6" />
+      <stop offset="100%" stop-color="#0B1478" />
+    </linearGradient>
+
+    <linearGradient id="coat-left-panel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2638E3" />
+      <stop offset="45%" stop-color="#1626C7" />
+      <stop offset="100%" stop-color="#0E1A8F" />
+    </linearGradient>
+
+    <linearGradient id="coat-lapel-light" x1="0%" y1="0%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#2E41EE" />
+      <stop offset="55%" stop-color="#1626C7" />
+      <stop offset="100%" stop-color="#111FA8" />
+    </linearGradient>
+
+    <linearGradient id="coat-lapel-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1626C7" />
+      <stop offset="100%" stop-color="#0A136E" />
+    </linearGradient>
+
+    <linearGradient id="coat-sleeve-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1626C7" />
+      <stop offset="60%" stop-color="#0F1B94" />
+      <stop offset="100%" stop-color="#080F5E" />
+    </linearGradient>
+
+    <!-- Turtleneck Knit -->
+    <linearGradient id="turtleneck-grad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#222228" />
+      <stop offset="55%" stop-color="#141418" />
+      <stop offset="100%" stop-color="#0B0B0E" />
+    </linearGradient>
+
+    <!-- Model Skin & Studio Key Light -->
+    <linearGradient id="skin-face-grad" x1="20%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#DFAD8D" />
+      <stop offset="50%" stop-color="#CA9170" />
+      <stop offset="100%" stop-color="#AC7152" />
+    </linearGradient>
+
+    <linearGradient id="skin-neck-grad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#B97F5F" />
+      <stop offset="55%" stop-color="#C88E6E" />
+      <stop offset="100%" stop-color="#9E6548" />
+    </linearGradient>
+
+    <!-- Sculpted Hair -->
+    <linearGradient id="hair-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#29262C" />
+      <stop offset="45%" stop-color="#141216" />
+      <stop offset="100%" stop-color="#0A090C" />
+    </linearGradient>
+
+    <!-- Minimalist Gold Earring Accent -->
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E2A8" />
+      <stop offset="50%" stop-color="#D4AD5A" />
+      <stop offset="100%" stop-color="#9B7732" />
+    </linearGradient>
+
+    <!-- Soft Studio Shadow Filter -->
+    <filter id="studio-shadow-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14" />
+    </filter>
+    <filter id="subtle-shadow-blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+  </defs>
+
+  <!-- ========================================================= -->
+  <!-- LAYER 1: BACKGROUND (Completely separated from text/model) -->
+  <!-- ========================================================= -->
+  <g id="layer-background">
+    <rect id="studio-wall" x="0" y="0" width="800" height="1060" fill="url(#studio-backdrop-grad)" />
+    <rect id="studio-lower-ambience" x="0" y="720" width="800" height="340" fill="url(#studio-floor-grad)" />
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LAYER 2: MODEL (Stylized Portrait & #1626C7 Oversized Coat) -->
+  <!-- ========================================================= -->
+  <g id="layer-model">
+    <!-- Soft Backdrop Cast Shadow -->
+    <g id="model-studio-shadow" opacity="0.16" filter="url(#studio-shadow-blur)">
+      <ellipse cx="422" cy="340" rx="68" ry="86" fill="#2A2622" />
+      <path d="M 185 500 C 235 462, 315 446, 420 446 C 535 446, 615 462, 655 505 L 718 1060 L 122 1060 Z" fill="#2A2622" />
+    </g>
+
+    <!-- Back Coat Collar (wraps behind neck) -->
+    <g id="model-coat-back-collar">
+      <path d="M 352 418 C 378 408, 422 408, 448 418 L 456 446 L 344 446 Z" fill="#0B136B" />
+    </g>
+
+    <!-- Neck & Ears -->
+    <g id="model-neck">
+      <path d="M 366 364 C 368 386, 365 406, 358 424 L 442 424 C 435 406, 432 386, 434 364 Z" fill="url(#skin-neck-grad)" />
+      <!-- Under-chin cast shadow -->
+      <path d="M 366 372 C 382 396, 418 396, 434 372 C 422 402, 378 404, 366 372 Z" fill="#8C543B" opacity="0.55" />
+    </g>
+
+    <!-- Minimalist Inner Turtleneck -->
+    <g id="model-turtleneck">
+      <path d="M 362 404 C 386 411, 414 411, 438 404 L 448 565 L 352 565 Z" fill="url(#turtleneck-grad)" />
+      <!-- Subtle knit fold lines -->
+      <path d="M 365 415 C 388 421, 412 421, 435 415" fill="none" stroke="#2D2D36" stroke-width="1.2" opacity="0.7" />
+      <path d="M 361 434 C 388 440, 412 440, 439 434" fill="none" stroke="#08080A" stroke-width="1.5" opacity="0.8" />
+    </g>
+
+    <!-- Oversized Coat in #1626C7 Cobalt Blue -->
+    <g id="model-coat">
+      <!-- Right Front Under-Panel & Right Oversized Sleeve -->
+      <path id="coat-right-panel" d="M 438 432 C 504 437, 588 452, 634 486 C 674 516, 686 635, 694 785 L 708 1060 L 395 1060 L 395 548 L 438 432 Z" fill="url(#coat-main-grad)" />
+
+      <!-- Right Dropped Shoulder & Sleeve Fold Shadow -->
+      <path d="M 578 525 C 584 645, 594 820, 596 1060 L 708 1060 L 694 785 C 686 635, 674 516, 634 486 C 618 474, 596 464, 574 456 C 580 482, 578 504, 578 525 Z" fill="url(#coat-sleeve-right)" />
+      <path d="M 575 540 C 568 675, 576 855, 582 1060" fill="none" stroke="#070D52" stroke-width="2.5" opacity="0.6" />
+      <path d="M 632 585 C 625 690, 642 840, 650 1060" fill="none" stroke="#1E31D9" stroke-width="1.5" opacity="0.35" />
+
+      <!-- Left Overlapping Front Panel & Left Oversized Sleeve -->
+      <path id="coat-left-panel" d="M 362 432 C 296 437, 212 452, 166 486 C 126 516, 114 635, 106 785 L 92 1060 L 444 1060 L 444 605 L 400 548 L 362 432 Z" fill="url(#coat-left-panel-grad)" />
+
+      <!-- Left Dropped Shoulder & Sleeve Volume -->
+      <path d="M 222 528 C 218 655, 208 830, 204 1060 L 92 1060 L 106 785 C 114 635, 126 516, 166 486 C 184 472, 206 462, 228 455 C 222 480, 222 505, 222 528 Z" fill="#1626C7" />
+      <path d="M 166 486 C 210 452, 286 438, 355 432" fill="none" stroke="#3B4FF5" stroke-width="2" opacity="0.55" />
+      <path d="M 222 542 C 232 670, 222 855, 214 1060" fill="none" stroke="#0B136E" stroke-width="2.5" opacity="0.55" />
+      <path d="M 162 595 C 170 705, 154 865, 146 1060" fill="none" stroke="#2D41F2" stroke-width="1.5" opacity="0.4" />
+
+      <!-- Front Overlap Shadow Line -->
+      <path d="M 444 605 L 444 1060" fill="none" stroke="#060B4A" stroke-width="3" opacity="0.65" />
+      <path d="M 442 605 L 442 1060" fill="none" stroke="#2D41F2" stroke-width="1" opacity="0.45" />
+
+      <!-- Tailored Coat Drape Folds -->
+      <path d="M 326 645 C 334 780, 326 915, 318 1060" fill="none" stroke="#0E1A8F" stroke-width="2" opacity="0.45" />
+      <path d="M 498 635 C 492 775, 502 910, 510 1060" fill="none" stroke="#0A136B" stroke-width="2" opacity="0.5" />
+
+      <!-- Oversized Notched Lapels -->
+      <!-- Right Lapel -->
+      <path id="coat-lapel-right" d="M 438 424 L 456 430 L 492 465 L 468 482 L 484 494 L 400 548 L 438 424 Z" fill="url(#coat-lapel-shadow)" />
+      <path d="M 438 424 L 456 430 L 492 465 L 468 482 L 484 494 L 400 548" fill="none" stroke="#080F5C" stroke-width="1.5" />
+
+      <!-- Left Lapel (Key-lit) -->
+      <path id="coat-lapel-left" d="M 362 424 L 344 430 L 304 468 L 328 485 L 310 498 L 400 548 L 444 605 L 430 605 L 395 552 L 362 424 Z" fill="url(#coat-lapel-light)" />
+      <path d="M 362 424 L 344 430 L 304 468 L 328 485 L 310 498 L 400 548 L 444 605" fill="none" stroke="#364AF2" stroke-width="1.5" opacity="0.7" />
+
+      <!-- Minimalist Welt Pocket & Double-Breasted Buttons -->
+      <path d="M 272 786 L 364 786 L 364 795 L 272 795 Z" fill="#0B136B" />
+      <path d="M 272 786 L 364 786" fill="none" stroke="#2D41F2" stroke-width="1" opacity="0.5" />
+
+      <circle cx="412" cy="656" r="8.5" fill="#091059" stroke="#2437E0" stroke-width="1" />
+      <circle cx="412" cy="756" r="8.5" fill="#091059" stroke="#2437E0" stroke-width="1" />
+      <circle cx="348" cy="656" r="8.5" fill="#091059" stroke="#2437E0" stroke-width="1" />
+      <circle cx="348" cy="756" r="8.5" fill="#091059" stroke="#2437E0" stroke-width="1" />
+    </g>
+
+    <!-- Model Head, Facial Features & Sculpted Hair -->
+    <g id="model-head-and-hair">
+      <!-- Back Hair Silhouette (sleek architectural bun/silhouette behind crown) -->
+      <ellipse cx="400" cy="252" rx="44" ry="26" fill="#0F0E12" />
+
+      <!-- Ears -->
+      <path d="M 347 306 C 337 306, 336 328, 344 338 C 347 342, 351 340, 352 334 Z" fill="#C48A6A" />
+      <path d="M 453 306 C 463 306, 464 328, 456 338 C 453 342, 449 340, 448 334 Z" fill="#A66D50" />
+
+      <!-- Minimalist Sculptural Earrings -->
+      <ellipse cx="344" cy="347" rx="4.5" ry="9" fill="none" stroke="url(#gold-grad)" stroke-width="2.4" />
+      <ellipse cx="456" cy="347" rx="4.5" ry="9" fill="none" stroke="url(#gold-grad)" stroke-width="2.4" />
+
+      <!-- Face Contour -->
+      <path id="model-face" d="M 346 284 C 344 326, 352 358, 376 382 C 387 393, 394 397, 400 397 C 406 397, 413 393, 424 382 C 448 358, 456 326, 454 284 C 452 246, 428 232, 400 232 C 372 232, 348 246, 346 284 Z" fill="url(#skin-face-grad)" />
+
+      <!-- Editorial Cheekbone & Temple Chiaroscuro Shading -->
+      <path d="M 432 308 C 444 326, 440 356, 418 378 C 436 364, 450 338, 450 310 Z" fill="#996144" opacity="0.45" />
+      <path d="M 356 324 C 362 340, 372 350, 384 358 C 370 356, 358 344, 354 328 Z" fill="#A86E50" opacity="0.28" />
+      <ellipse cx="372" cy="322" rx="14" ry="8" fill="#E9BFA2" opacity="0.32" />
+
+      <!-- Nose Bridge Highlight & Subtle Shadow -->
+      <path d="M 399 294 L 397 334 C 397 338, 403 338, 403 334 L 401 294 Z" fill="#ECC3A8" opacity="0.55" />
+      <path d="M 402 296 L 406 336 C 406 340, 400 342, 396 340" fill="none" stroke="#9D6447" stroke-width="1.6" opacity="0.6" />
+
+      <!-- Eyebrows -->
+      <path d="M 362 294 C 370 289, 380 289, 390 293" fill="none" stroke="#1B1718" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 410 293 C 420 289, 430 289, 438 294" fill="none" stroke="#1B1718" stroke-width="2.6" stroke-linecap="round" />
+
+      <!-- Eyes (Calm Editorial Gaze) -->
+      <!-- Left Eye -->
+      <path d="M 364 306 C 371 301, 381 301, 388 306 C 381 310, 371 310, 364 306 Z" fill="#F5EEE8" />
+      <circle cx="376" cy="305.5" r="3.6" fill="#231B19" />
+      <circle cx="375" cy="304.5" r="1.1" fill="#FFFFFF" />
+      <path d="M 363 306 C 371 300, 382 300, 389 306" fill="none" stroke="#161214" stroke-width="2.1" stroke-linecap="round" />
+
+      <!-- Right Eye -->
+      <path d="M 412 306 C 419 301, 429 301, 436 306 C 429 310, 419 310, 412 306 Z" fill="#F5EEE8" />
+      <circle cx="424" cy="305.5" r="3.6" fill="#231B19" />
+      <circle cx="423" cy="304.5" r="1.1" fill="#FFFFFF" />
+      <path d="M 411 306 C 418 300, 429 300, 437 306" fill="none" stroke="#161214" stroke-width="2.1" stroke-linecap="round" />
+
+      <!-- Sculpted Lips -->
+      <path d="M 384 358 C 390 354, 396 355, 400 357 C 404 355, 410 354, 416 358 C 409 361, 391 361, 384 358 Z" fill="#924A3E" />
+      <path d="M 385 359 C 392 367, 408 367, 415 359 C 408 360, 392 360, 385 359 Z" fill="#B26557" />
+      <path d="M 393 361 C 397 363, 403 363, 407 361" fill="none" stroke="#D18E7F" stroke-width="1.1" opacity="0.65" />
+
+      <!-- Sleek Pulled-Back Hair Framing Forehead -->
+      <path id="model-hair" d="M 345 304 C 344 276, 355 256, 400 250 C 445 256, 456 276, 455 304 C 457 266, 444 226, 400 226 C 356 226, 343 266, 345 304 Z" fill="url(#hair-grad)" />
+      <!-- Subtle Center Part & Studio Hair Sheen -->
+      <path d="M 400 226 L 400 251" fill="none" stroke="#D8A788" stroke-width="1" opacity="0.5" />
+      <path d="M 358 262 C 368 242, 384 236, 396 236" fill="none" stroke="#3D3944" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+      <path d="M 410 236 C 424 237, 438 245, 445 262" fill="none" stroke="#332F38" stroke-width="1.6" stroke-linecap="round" opacity="0.5" />
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- LAYER 3: TYPOGRAPHY (Live editable text, fully separated) -->
+  <!-- ========================================================= -->
+  <g id="layer-typography">
+    <g id="layer-title">
+      <text id="magazine-title"
+            x="400"
+            y="188"
+            text-anchor="middle"
+            font-family="Didot, 'Bodoni MT', 'Playfair Display', 'Cinzel', 'Times New Roman', serif"
+            font-size="184"
+            font-weight="700"
+            letter-spacing="26"
+            fill="#111114">VIBE</text>
+    </g>
+
+    <g id="layer-subtitles">
+      <!-- Subtitle 1 (Left Flank) -->
+      <text id="subtitle-warmth"
+            x="56"
+            y="314"
+            text-anchor="start"
+            fill="#111114">
+        <tspan x="56"
+               dy="0"
+               font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+               font-size="11.5"
+               font-weight="700"
+               letter-spacing="1.8">WARMTH MEETS WILD: </tspan>
+        <tspan x="56"
+               dy="23"
+               font-family="Didot, 'Bodoni MT', 'Playfair Display', Georgia, serif"
+               font-size="19"
+               font-weight="400"
+               letter-spacing="0.3">Winter's New Palette</tspan>
+      </text>
+
+      <!-- Subtitle 2 (Right Flank) -->
+      <text id="subtitle-bold"
+            x="744"
+            y="356"
+            text-anchor="end"
+            fill="#111114">
+        <tspan x="744"
+               dy="0"
+               font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"
+               font-size="11.5"
+               font-weight="700"
+               letter-spacing="1.8">BOLD &amp; BEAUTIFUL: </tspan>
+        <tspan x="744"
+               dy="23"
+               font-family="Didot, 'Bodoni MT', 'Playfair Display', Georgia, serif"
+               font-size="19"
+               font-weight="400"
+               letter-spacing="0.3">The Return of </tspan>
+        <tspan x="744"
+               dy="22"
+               font-family="Didot, 'Bodoni MT', 'Playfair Display', Georgia, serif"
+               font-size="19"
+               font-weight="400"
+               letter-spacing="0.3">Statement Patterns</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

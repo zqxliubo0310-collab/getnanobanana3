@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana 3 vs Nano Banana Pro: Layers vs Rendering</title>
+<meta name="description" content="Nano Banana 3 vs Nano Banana Pro on verified prices: input and image costs, per-1K/2K/4K rates, resolution tiers, and the layered-SVG gap.">
+<link rel="canonical" href="https://getnanobanana3.com/vs/nano-banana-pro/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="getnanobanana3">
+<meta property="og:title" content="Nano Banana 3 vs Nano Banana Pro: Layers vs Rendering">
+<meta property="og:description" content="Nano Banana 3 vs Nano Banana Pro on verified prices: input and image costs, per-1K/2K/4K rates, resolution tiers, and the layered-SVG gap.">
+<meta property="og:url" content="https://getnanobanana3.com/vs/nano-banana-pro/">
+<meta property="og:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nano Banana 3 vs Nano Banana Pro: Layers vs Rendering">
+<meta name="twitter:description" content="Nano Banana 3 vs Nano Banana Pro on verified prices: input and image costs, per-1K/2K/4K rates, resolution tiers, and the layered-SVG gap.">
+<meta name="twitter:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Nano Banana 3 better than Nano Banana Pro?","acceptedAnswer":{"@type":"Answer","text":"It depends on the job. On the verified pricing table Nano Banana 3 is cheaper on every tier: $30 versus $120 per 1M image tokens, and $0.0336 versus $0.134 for a 1K image. Google’s capability docs also list native transparency, layer decomposition and editable layered SVG for Nano Banana 3 only. If the deliverable is an editable file, it is the only documented option. If you need Pro’s renderer and a flat picture, Pro is still the right call."}},{"@type":"Question","name":"Is Nano Banana Pro more expensive?","acceptedAnswer":{"@type":"Answer","text":"Yes, on every listed rate. Input is $2.00 vs $1.50 per 1M tokens; image output is $120.00 vs $30.00 per 1M image tokens. Per image that works out to $0.134 vs $0.0336 at 1K, $0.134 vs $0.0504 at 2K and $0.24 vs $0.113 at 4K."}},{"@type":"Question","name":"Can Nano Banana Pro return editable layered SVG?","acceptedAnswer":{"@type":"Answer","text":"Google’s capability docs list editable layered SVG for gemini-nano-banana-3 only, so it is not documented for Nano Banana Pro. That is not the same as saying Pro cannot produce one: the docs simply list the capability for one model. Test it if the answer matters to your pipeline."}},{"@type":"Question","name":"Does Nano Banana Pro support 8K output?","acceptedAnswer":{"@type":"Answer","text":"The pricing table lists 1K, 2K and 4K image tiers for Nano Banana Pro; no 8K tier is listed. Nano Banana 3 lists an 8K tier at 11,340 tokens per image, or $0.3402 standard and $0.1701 batch."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Nano Banana 3 vs Nano Banana Pro: Layers vs Rendering","description":"A verified price and capability comparison of Nano Banana 3 and Nano Banana Pro, including a worked 20-cover cost example.","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"getnanobanana3"},"publisher":{"@type":"Organization","name":"getnanobanana3"},"mainEntityOfPage":"https://getnanobanana3.com/vs/nano-banana-pro/"}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="getnanobanana3 home"><span><b>nano</b><i>banana</i><b>3</b></span><span class="dot" aria-hidden="true"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li class="nav-item"><a class="nav-link" href="/what-is-nano-banana-3/">What it is</a></li><li class="nav-item"><a class="nav-link" href="/svg-layering/">SVG studio</a></li><li class="nav-item"><a class="nav-link" href="/prompts/">Prompts</a></li><li class="nav-item"><a class="nav-link" href="/pricing/">Pricing</a></li><li class="nav-item"><a class="nav-link" href="/api/">API</a></li>
+      <li class="nav-item"><a class="nav-cta" href="/svg-layering/">Open the studio</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a><span>/</span><b>Nano Banana 3 vs Nano Banana Pro</b></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Comparison &amp;middot; verified 9 December 2026</p>
+    <h1 class="display">Nano Banana 3 vs <em>Nano Banana Pro</em></h1>
+    <p class="lede">Nano Banana 3 costs $30 per million image tokens; Nano Banana Pro costs $120. Nano Banana 3 is also the only model Google&rsquo;s capability docs list for editable layered SVG. Here is the verified matrix, a worked cost example, and the cases where Pro is still the right call.</p>
+    <div class="meta"><span>$0.0336 vs $0.134 per 1K image</span><span>$30 vs $120 per 1M image tokens</span><span>Layered SVG: Nano Banana 3 only</span></div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>The short answer</h2>
+<p>For a new pipeline that needs an editable file, transparency or an 8K still, Nano Banana 3 is the cheaper
+documented choice on every tier: $0.0336 versus $0.134 at 1K, $0.0504 versus $0.134 at 2K, and $0.113 versus
+$0.24 at 4K. It also lists an 8K tier that Nano Banana Pro&rsquo;s row does not.</p>
+<p>Pro remains the premium-priced renderer. If existing work is already built around Pro and the deliverable
+is a flat picture, nothing in the pricing table forces a switch. The rest of this page is the evidence for
+both statements.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="matrix">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>The verified matrix</h2>
+<p>Prices are USD from Google&rsquo;s pricing page, retrieved 9 December 2026. Per-image figures are the
+listed rates for that model at that resolution.</p>
+<div class="table-wrap"><table><thead><tr><th>Row</th><th>Nano Banana 3</th><th>Nano Banana Pro</th></tr></thead><tbody><tr><td>Input price</td><td>$1.50 / 1M tokens</td><td>$2.00 / 1M tokens</td></tr><tr><td>Image output price</td><td>$30.00 / 1M image tokens (batch $15.00)</td><td>$120.00 / 1M image tokens</td></tr><tr><td>Cost per 1K image</td><td>$0.0336 (batch $0.0168)</td><td>$0.134</td></tr><tr><td>Cost per 2K image</td><td>$0.0504 (batch $0.0252)</td><td>$0.134</td></tr><tr><td>Cost per 4K image</td><td>$0.113 (batch $0.0567)</td><td>$0.24</td></tr><tr><td>Max resolution</td><td>8K (8192&times;8192)</td><td>4K &mdash; no 8K tier listed</td></tr><tr><td>Native transparency</td><td>Listed</td><td>Listed for Nano Banana 3 only</td></tr><tr><td>Layer decomposition</td><td>Listed (1 background + 3&ndash;6 plates)</td><td>Listed for Nano Banana 3 only</td></tr><tr><td>Editable layered SVG</td><td>Listed &mdash; <code>task: SVG_LAYERING</code></td><td>Listed for Nano Banana 3 only</td></tr><tr><td>Free API tier</td><td>No</td><td>No</td></tr><tr><td>Best for</td><td>Editable layered files, transparency, 8K stills</td><td>Existing Pro pipelines where layers are not needed</td></tr></tbody></table></div>
+<p class="note">Where the capability docs list a feature for one model, the other cell says &ldquo;listed for
+Nano Banana 3 only&rdquo;. That is not a claim that the feature is impossible elsewhere &mdash; only that
+Google&rsquo;s docs do not list it. Model-level details are on
+<a href="/what-is-nano-banana-3/">the explainer page</a>.</p>
+
+    </div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>When Pro is still the right call</h2>
+<p>Nano Banana Pro is the most expensive model in the verified table: $120 per 1M image tokens, four times
+Nano Banana 3&rsquo;s $30. That premium does not include layered SVG &mdash; the capability docs list that for
+Nano Banana 3 only &mdash; so the case for Pro is about the renderer you already use, not the file structure
+it returns.</p>
+<ul class="ticks">
+<li><b>Your pipeline is already tuned to Pro.</b> Prompts, evaluation sets and review habits built around
+one model are a real switching cost. If you do not need layers, keep them.</li>
+<li><b>The deliverable is a flat picture.</b> If nothing downstream opens the file, the price difference is
+the main practical difference, and Pro&rsquo;s higher token price has to be budgeted for.</li>
+<li><b>You are quoting per project.</b> At four times the image rate, the model choice belongs in the line
+item. Run the numbers on the <a href="/pricing/">pricing calculator</a> before you commit to a quote.</li>
+</ul>
+<p>Avoid the tempting shortcut: a capability listed for one model is not proof another model cannot do it. If
+you need a definitive answer about Pro and transparency, test it rather than trusting a comparison table
+&mdash; including this one.</p>
+
+    </div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Worked example: 20 covers at 2K</h2>
+<p>Twenty 2K image generations on the standard tier, at the listed per-image rates:</p>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Per 2K image</th><th class="num">20 images, standard</th><th class="num">20 images, batch</th></tr></thead><tbody><tr><td>Nano Banana 3</td><td class="num">$0.0504</td><td class="num">$1.008</td><td class="num">$0.504</td></tr><tr><td>Nano Banana Pro</td><td class="num">$0.134</td><td class="num">$2.68</td><td class="num">Not listed</td></tr></tbody></table></div>
+<p>The Pro run costs <b>$2.68</b>. The Nano Banana 3 run costs <b>$1.008</b> at the same resolution, a
+difference of $1.672 for the batch of 20. On the batch tier the Nano Banana 3 run is <b>$0.504</b>; 20 Pro
+images still come to $2.68 because no batch rate is listed for Pro.</p>
+<p>If those covers are layered SVGs instead of flat images, the arithmetic changes again: each embedded raster
+layer bills as an image at its tier while the composite preview is free. Four 2K raster layers in a file is
+4 &times; $0.0504 = <b>$0.2016</b> per cover, about <b>$4.03</b> for 20. That is not a discount &mdash; it is
+the price of the extra layers, and it is usually cheaper than rebuilding them by hand afterwards.</p>
+<p>The rates and token counts behind these numbers are on <a href="/pricing/">the pricing page</a>; the
+request shape that produces the layers is in <a href="/api/">the API guide</a>.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="faq">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Questions, answered</h2>
+<div class="faq"><details><summary>Is Nano Banana 3 better than Nano Banana Pro?</summary><div class="a"><p>It depends on the job. On the verified pricing table Nano Banana 3 is cheaper on every tier: $30 versus $120 per 1M image tokens, and $0.0336 versus $0.134 for a 1K image. Google&rsquo;s capability docs also list native transparency, layer decomposition and editable layered SVG for Nano Banana 3 only. If the deliverable is an editable file, it is the only documented option. If you need Pro&rsquo;s renderer and a flat picture, Pro is still the right call.</p></div></details><details><summary>Is Nano Banana Pro more expensive?</summary><div class="a"><p>Yes, on every listed rate. Input is $2.00 vs $1.50 per 1M tokens; image output is $120.00 vs $30.00 per 1M image tokens. Per image that works out to $0.134 vs $0.0336 at 1K, $0.134 vs $0.0504 at 2K and $0.24 vs $0.113 at 4K.</p></div></details><details><summary>Can Nano Banana Pro return editable layered SVG?</summary><div class="a"><p>Google&rsquo;s capability docs list editable layered SVG for <code>gemini-nano-banana-3</code> only, so it is not documented for Nano Banana Pro. That is not the same as saying Pro cannot produce one: the docs simply list the capability for one model. Test it if the answer matters to your pipeline.</p></div></details><details><summary>Does Nano Banana Pro support 8K output?</summary><div class="a"><p>The pricing table lists 1K, 2K and 4K image tiers for Nano Banana Pro; no 8K tier is listed. Nano Banana 3 lists an 8K tier at 11,340 tokens per image, or $0.3402 standard and $0.1701 batch.</p></div></details></div>
+
+    </div>
+  </div>
+</section>
+<section class="block tight">
+  <div class="wrap">
+    <p class="note">Technical facts checked against Google's documentation, 9 December 2026. Prices can change.</p>
+  </div>
+</section>
+<section class="block tight">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Cheaper per image and the only documented layered option.</h2>
+        <p>If the deliverable needs editable layers, the decision is simpler than the matrix suggests.</p>
+        
+      </div>
+      <a class="btn" href="/api/">Read the API guide</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><b>nano</b>banana<b>3</b></div>
+        <p class="foot-note">An independent field guide to Nano Banana 3 &mdash; what it does, what it costs,
+        and how to keep the layers instead of the flat picture.</p>
+        <p class="foot-note">Not affiliated with Google, DeepMind or Gemini. Some outbound links may be
+        affiliate links; they never change what we recommend.</p>
+      </div>
+      <div>
+        <h4>Start here</h4>
+        <ul>
+          <li><a href="/what-is-nano-banana-3/">What Nano Banana 3 is</a></li>
+          <li><a href="/svg-layering/">The layered SVG studio</a></li>
+          <li><a href="/prompts/">Prompt library</a></li>
+          <li><a href="/templates/">Free poster template</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="/api/">API guide</a></li>
+          <li><a href="/pricing/">Pricing calculator</a></li>
+          <li><a href="/vs/nano-banana-pro/">vs Nano Banana Pro</a></li>
+          <li><a href="/what-is-nano-banana-3/#sources">Sources &amp; updates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Do this first</h4>
+        <ul>
+          <li><a href="/prompts/svg-layered-poster/">The poster prompt</a></li>
+          <li><a href="/assets/svg/vibe-poster.svg" download>Download the SVG</a></li>
+          <li><a href="/prompts/image-to-svg/">Turn a flat image into SVG</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-fine">
+      <span>&copy; 2026 getnanobanana3.com &middot; Updated 9 December 2026</span>
+      <span>Made for people who would rather edit the text than regenerate the poster.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

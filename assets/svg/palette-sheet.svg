@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000">
+<rect width="100%" height="100%" fill="#F7F4ED"/>
+<text x="70" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#13130E" letter-spacing="-1">Coat palettes for the layered poster</text>
+<text x="70" y="148" font-family="ui-monospace, Consolas, monospace" font-size="16" fill="#6F6C60" letter-spacing="3">GETNANOBANANA3.COM  ·  SIX COAT COLOURS, FOUR BACKDROPS  ·  2026-12-09</text>
+<line x1="70" y1="182" x2="1330" y2="182" stroke="#DCD6C7"/>
+<defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2234DE"/><stop offset="33%" stop-color="#1626C7"/><stop offset="66%" stop-color="#111EA6"/><stop offset="99%" stop-color="#0B1478"/></linearGradient></defs>
+<rect x="70.0" y="230" width="384.0" height="150" rx="2" fill="url(#g0)"/>
+<text x="70.0" y="426" font-family="Georgia, serif" font-size="26" fill="#13130E">Cobalt</text>
+<text x="70.0" y="458" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#6F6C60" letter-spacing="1">#1626C7</text>
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2C2C25"/><stop offset="33%" stop-color="#13130E"/><stop offset="66%" stop-color="#0C0C08"/><stop offset="99%" stop-color="#050504"/></linearGradient></defs>
+<rect x="490.0" y="230" width="384.0" height="150" rx="2" fill="url(#g1)"/>
+<text x="490.0" y="426" font-family="Georgia, serif" font-size="26" fill="#13130E">Ink</text>
+<text x="490.0" y="458" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#6F6C60" letter-spacing="1">#13130E</text>
+<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8C1B31"/><stop offset="33%" stop-color="#6E1223"/><stop offset="66%" stop-color="#4F0C19"/><stop offset="99%" stop-color="#33070F"/></linearGradient></defs>
+<rect x="910.0" y="230" width="384.0" height="150" rx="2" fill="url(#g2)"/>
+<text x="910.0" y="426" font-family="Georgia, serif" font-size="26" fill="#13130E">Oxblood</text>
+<text x="910.0" y="458" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#6F6C60" letter-spacing="1">#6E1223</text>
+<defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2C644E"/><stop offset="33%" stop-color="#1F4B3A"/><stop offset="66%" stop-color="#153529"/><stop offset="99%" stop-color="#0B2019"/></linearGradient></defs>
+<rect x="70.0" y="530" width="384.0" height="150" rx="2" fill="url(#g3)"/>
+<text x="70.0" y="726" font-family="Georgia, serif" font-size="26" fill="#13130E">Forest</text>
+<text x="70.0" y="758" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#6F6C60" letter-spacing="1">#1F4B3A</text>
+<defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E8E0CF"/><stop offset="33%" stop-color="#D9CFBB"/><stop offset="66%" stop-color="#BEB29A"/><stop offset="99%" stop-color="#A1967F"/></linearGradient></defs>
+<rect x="490.0" y="530" width="384.0" height="150" rx="2" fill="url(#g4)"/>
+<text x="490.0" y="726" font-family="Georgia, serif" font-size="26" fill="#13130E">Bone</text>
+<text x="490.0" y="758" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#6F6C60" letter-spacing="1">#D9CFBB</text>
+<defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F2712F"/><stop offset="33%" stop-color="#E2551E"/><stop offset="66%" stop-color="#B33F14"/><stop offset="99%" stop-color="#7F2B0C"/></linearGradient></defs>
+<rect x="910.0" y="530" width="384.0" height="150" rx="2" fill="url(#g5)"/>
+<text x="910.0" y="726" font-family="Georgia, serif" font-size="26" fill="#13130E">Signal</text>
+<text x="910.0" y="758" font-family="ui-monospace, Consolas, monospace" font-size="15" fill="#6F6C60" letter-spacing="1">#E2551E</text>
+<text x="70" y="866" font-family="ui-monospace, Consolas, monospace" font-size="13" fill="#6F6C60" letter-spacing="3">BACKDROPS</text>
+<defs><linearGradient id="bg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#F5F3EE"/><stop offset="100%" stop-color="#E3DFD6"/></linearGradient></defs>
+<rect x="70" y="880" width="120" height="52" rx="2" fill="url(#bg0)" stroke="#DCD6C7"/>
+<text x="202" y="902" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#3D3C34">Studio</text>
+<text x="202" y="920" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#6F6C60">#FFFFFF → #E3DFD6</text>
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FDFBF4"/><stop offset="50%" stop-color="#F6F0E1"/><stop offset="100%" stop-color="#E9E0CC"/></linearGradient></defs>
+<rect x="390" y="880" width="120" height="52" rx="2" fill="url(#bg1)" stroke="#DCD6C7"/>
+<text x="522" y="902" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#3D3C34">Paper</text>
+<text x="522" y="920" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#6F6C60">#FDFBF4 → #E9E0CC</text>
+<defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2A2A32"/><stop offset="50%" stop-color="#17171C"/><stop offset="100%" stop-color="#0B0B0E"/></linearGradient></defs>
+<rect x="710" y="880" width="120" height="52" rx="2" fill="url(#bg2)" stroke="#DCD6C7"/>
+<text x="842" y="902" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#3D3C34">Night</text>
+<text x="842" y="920" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#6F6C60">#2A2A32 → #0B0B0E</text>
+<defs><linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5966F2"/><stop offset="50%" stop-color="#2B3AE0"/><stop offset="100%" stop-color="#0E1995"/></linearGradient></defs>
+<rect x="1030" y="880" width="120" height="52" rx="2" fill="url(#bg3)" stroke="#DCD6C7"/>
+<text x="1162" y="902" font-family="ui-monospace, Consolas, monospace" font-size="12" fill="#3D3C34">Cobalt</text>
+<text x="1162" y="920" font-family="ui-monospace, Consolas, monospace" font-size="10" fill="#6F6C60">#5966F2 → #0E1995</text>
+</svg>

@@ -1,0 +1,43 @@
+NANO BANANA 3 — THE LAYERED POSTER PROMPT
+getnanobanana3.com · 9 December 2026
+
+PROMPT
+------
+Create a modern minimalist fashion magazine cover design featuring a stylized studio portrait of a model wearing an oversized coat in #1626C7 cobalt blue.
+Output as a layered SVG with live editable text and named groups.
+Include the main title "VIBE" in bold Didone serif typography at the top, and only these two subtitles with no other text: "WARMTH MEETS WILD: Winter's New Palette" and "BOLD & BEAUTIFUL: The Return of Statement Patterns".
+Keep the text layers completely separated from the background and model layers so the copy can be edited without altering the layout.
+
+PARAMETERS
+----------
+task           = svg_layering          (Vertex REST enum: SVG_LAYERING)
+thinking_level = high
+aspect_ratio   = 9:16                  (the sample came back 3:4 at 800x1060)
+image_size     = 2K                    (default for SVG layering; embedded raster layers cap at 2K)
+
+WHY IT WORKS
+------------
+The last sentence is the whole trick. Without it the model happily bakes the headline into the raster and you get a flat picture with extra steps.
+
+From Google's guidance: ask explicitly for an inpainted background, movable foreground
+object layers and live editable text; quote every line of copy verbatim; name typefaces
+that exist on Google Fonts so they render the same everywhere.
+
+VARIATIONS
+----------
+1. Change the subject:      "a stylized studio portrait of a dancer mid-turn in a #6E1223 oxblood
+                             trench" — everything else stays.
+2. Change the type:         "in a heavy grotesque sans, all caps" instead of Didone.
+3. Change the canvas:       aspect_ratio 3:4 for a cover, 9:16 for a story.
+4. Change the copy:         keep the two-subtitle rule; rewrite both lines verbatim.
+5. Dark version:            "on a deep night backdrop with the model rim-lit in cold light".
+
+OUTPUT
+------
+A self-contained image/svg+xml file with named groups and live <text> elements,
+followed by a flattened image/png preview. Edit the SVG without another model call.
+
+LICENCE
+-------
+Free to use, including commercially. Attribution is nice, not required.
+Not affiliated with Google or DeepMind.

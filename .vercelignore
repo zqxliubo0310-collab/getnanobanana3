@@ -1,0 +1,8 @@
+_build/
+_preview/
+_test/
+shots/
+.chrome/
+*.py
+FACTS.md
+readme-deploy.md

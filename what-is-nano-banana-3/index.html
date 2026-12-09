@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is Nano Banana 3? Editable Layered SVG Explained</title>
+<meta name="description" content="Nano Banana 3 explained: model id, 131,072-token input limit, thinking levels, 1K–8K output, editable layered SVG with live text, real prices and hard limits.">
+<link rel="canonical" href="https://getnanobanana3.com/what-is-nano-banana-3/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="getnanobanana3">
+<meta property="og:title" content="What Is Nano Banana 3? Editable Layered SVG Explained">
+<meta property="og:description" content="Nano Banana 3 explained: model id, 131,072-token input limit, thinking levels, 1K–8K output, editable layered SVG with live text, real prices and hard limits.">
+<meta property="og:url" content="https://getnanobanana3.com/what-is-nano-banana-3/">
+<meta property="og:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is Nano Banana 3? Editable Layered SVG Explained">
+<meta name="twitter:description" content="Nano Banana 3 explained: model id, 131,072-token input limit, thinking levels, 1K–8K output, editable layered SVG with live text, real prices and hard limits.">
+<meta name="twitter:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Nano Banana 3?","acceptedAnswer":{"@type":"Answer","text":"Nano Banana 3 is Google DeepMind’s image generation and conversational editing model, released on 8 December 2026. Its model id is gemini-nano-banana-3 . It accepts text, image and video input, outputs images from 1K to 8K, and is the only model Google’s capability docs list for editable layered SVG."}},{"@type":"Question","name":"Is Nano Banana 3 free?","acceptedAnswer":{"@type":"Answer","text":"The API is not. Google’s pricing page lists Nano Banana 3 as not available on the free tier. You can still try it in the Gemini app and in the Google AI Studio interface, but API calls need a paid key. For a free API tier, the same pricing table lists Nano Banana 2 and Nano Banana 2 Lite as free-tier options."}},{"@type":"Question","name":"Does it really return editable SVG?","acceptedAnswer":{"@type":"Answer","text":"Yes, when you ask for it with imageConfig.task: \"SVG_LAYERING\" . The response is a self-contained SVG with live <text> and named <g> groups, plus a flattened PNG preview. Google’s docs say you can edit or translate copy, change fonts and colours, and reposition layers in a browser or design editor without another model call."}},{"@type":"Question","name":"What resolution can a layered SVG be?","acceptedAnswer":{"@type":"Answer","text":"It defaults to 2K when imageSize is omitted, and it supports 1K, 2K, or a custom WIDTHxHEIGHT up to 2K across the 14 preset aspect ratios. Embedded raster layers cap at 2K. A request for 4K or 8K only upsamples the flattened composite PNG preview, not the embedded layers."}},{"@type":"Question","name":"How is a layered SVG billed?","acceptedAnswer":{"@type":"Answer","text":"There is no separate pricing tier for svg_layering . Each embedded raster image layer bills as an output image at its resolution tier; the flattened composite preview is free at 0 image tokens; pure-vector SVGs and unchanged input images also incur 0 image tokens. SVG markup and text bill as output text and thinking tokens."}},{"@type":"Question","name":"Can I get transparent PNGs from it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set imageConfig.background to TRANSPARENT and ask for image/png , and the output is a four-channel RGBA PNG. Asking for image/jpeg with TRANSPARENT fails with HTTP 400 INVALID_ARGUMENT because JPEG has no alpha channel. Raster layer decomposition is prompt-driven and typically returns one opaque background plate plus three to six aligned transparent plates; leave background on AUTO for that."}},{"@type":"Question","name":"What is SVG layering incompatible with?","acceptedAnswer":{"@type":"Answer","text":"Google’s docs list binary masks ( BASE_IMAGE / MASK ), task: \"UPSCALE\" , Grounding with Google Search, Google Image Search and code execution as incompatible with it. The task is single-turn only and can take minutes, so set an HTTP client timeout of at least 300 seconds."}},{"@type":"Question","name":"Is getnanobanana3.com affiliated with Google?","acceptedAnswer":{"@type":"Answer","text":"No. This is an independent field guide to Nano Banana 3. Nothing here is published by Google, DeepMind or the Gemini team, and every technical claim links back to a Google source on the sources list ."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is Nano Banana 3? Editable Layered SVG Explained","description":"Definition, verified specs, five launch capabilities, pricing, limitations and sources for Google's Nano Banana 3 image model.","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"getnanobanana3"},"publisher":{"@type":"Organization","name":"getnanobanana3"},"mainEntityOfPage":"https://getnanobanana3.com/what-is-nano-banana-3/"}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="getnanobanana3 home"><span><b>nano</b><i>banana</i><b>3</b></span><span class="dot" aria-hidden="true"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li class="nav-item"><a class="nav-link on" href="/what-is-nano-banana-3/" aria-current="page">What it is</a></li><li class="nav-item"><a class="nav-link" href="/svg-layering/">SVG studio</a></li><li class="nav-item"><a class="nav-link" href="/prompts/">Prompts</a></li><li class="nav-item"><a class="nav-link" href="/pricing/">Pricing</a></li><li class="nav-item"><a class="nav-link" href="/api/">API</a></li>
+      <li class="nav-item"><a class="nav-cta" href="/svg-layering/">Open the studio</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a><span>/</span><b>What is Nano Banana 3</b></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">The definition &amp;middot; gemini-nano-banana-3</p>
+    <h1 class="display">What is <em>Nano Banana 3</em>?</h1>
+    <p class="lede">Nano Banana 3 is Google DeepMind&rsquo;s image generation and editing model, released on 8 December 2026 as <code>gemini-nano-banana-3</code>. It generates and edits images, returns native alpha transparency, splits a scene into aligned raster plates, and adds an editable layered SVG with live text and named groups instead of one flattened picture.</p>
+    <div class="meta"><span>Launched 8 December 2026</span><span>Google DeepMind</span><span>Model id gemini-nano-banana-3</span></div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<p>Google DeepMind&rsquo;s model card for Nano Banana 3 describes it as its &ldquo;best and most precise image
+model yet&rdquo;, with the tagline &ldquo;Bring an idea to life, then edit and transform any piece of it.&rdquo;
+The interesting part for anyone who has to ship the output is the file that comes back, not the pitch.</p>
+<p>An image model normally returns a rectangle of pixels. Nano Banana 3 can return structure: an SVG whose
+text is still <code>&lt;text&gt;</code> and whose artwork sits in named <code>&lt;g&gt;</code> groups, with a
+flattened PNG preview next to it. Retype the headline, change the font, recolor the coat or move the product,
+then export &mdash; all without another model call. We keep a browser studio for exactly that file:
+<a href="/svg-layering/">the layered SVG studio</a>.</p>
+<p>It is also a paid model. There is no free API tier, and the SVG task is single-turn, so the useful skill is
+planning the request rather than the conversation.</p>
+<div class="tags"><span class="tag">Stable</span><span class="tag">Launched 8 December 2026</span><span class="tag">gemini-nano-banana-3</span><span class="tag">1K-8K output</span><span class="tag">No free API tier</span></div>
+
+    </div>
+  </div>
+</section><section class="block" id="specs">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Specs at a glance</h2>
+<p>The values below are the ones Google&rsquo;s model reference, capability pages and pricing page state for
+<code>gemini-nano-banana-3</code>. They are the numbers to quote when someone asks what the model is.</p>
+<div class="table-wrap"><table><thead><tr><th>Spec</th><th>Value</th></tr></thead><tbody><tr><td>Model id</td><td><code>gemini-nano-banana-3</code></td></tr><tr><td>Maker</td><td>Google DeepMind</td></tr><tr><td>Status</td><td>Stable</td></tr><tr><td>Released</td><td>8 December 2026</td></tr><tr><td>Inputs</td><td>Text, image, video</td></tr><tr><td>Input token limit</td><td>131,072</td></tr><tr><td>Thinking levels</td><td><code>minimal</code>, <code>medium</code> (default), <code>high</code></td></tr><tr><td>Output resolutions</td><td>1K (default for plain image generation), 2K, 4K, 8K</td></tr><tr><td>Layered SVG default</td><td>2K when <code>imageSize</code> is omitted</td></tr><tr><td>Layered SVG raster cap</td><td>2K per embedded raster layer</td></tr><tr><td>SVG layering region</td><td><code>locations/global</code></td></tr><tr><td>Free API tier</td><td><b>Not available</b> (paid tier only)</td></tr><tr><td>Output formats</td><td>PNG, JPEG, and SVG for layered output</td></tr></tbody></table></div>
+<p class="note">Model id and release date: model card. Inputs, token limit and thinking levels: model
+reference. Free-tier status: pricing page. Layered SVG defaults and caps: capability doc.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="launched">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>What launched with it</h2>
+<p>The launch added five things, and only one of them is a new task flag. Transparency, raster layer
+decomposition and segmentation are driven by the prompt and a few config values; layered SVG needs
+<code>task: SVG_LAYERING</code>; upscaling is its own task.</p>
+
+<h3 id="transparency">Native alpha transparency</h3>
+<p>Alpha is built into the model rather than added by a background-removal step. Set
+<code>imageConfig.background</code> to <code>TRANSPARENT</code> and ask for
+<code>imageOutputOptions.mimeType: &quot;image/png&quot;</code>, and the output is a four-channel RGBA PNG.
+Ask for <code>image/jpeg</code> instead and the request fails with HTTP <b>400 INVALID_ARGUMENT</b>, because
+JPEG has no alpha channel.</p>
+<p>The docs pair that with prompting rules: describe an isolated subject or a studio product cutout, and never
+write &ldquo;checkerboard&rdquo;, &ldquo;white background&rdquo; or &ldquo;solid background&rdquo; &mdash; not
+even as a negation. Transparent output also sees higher <code>IMAGE_SAFETY</code> and
+<code>IMAGE_RECITATION</code> block rates, and translucent materials such as glass, smoke, steam and water can
+pick up colour spill. The <a href="/prompts/transparent-stickers/">sticker prompt</a> is a working example of
+the phrasing.</p>
+
+<h3>Raster layer decomposition, typically 1 + 3&ndash;6</h3>
+<p>Layer decomposition returns one opaque, inpainted background plate plus three to six aligned transparent
+RGBA plates of the subjects. It is prompt-driven: there is no <code>task</code> parameter for it.</p>
+<p>Google&rsquo;s recipe is specific. Leave <code>background</code> unset or on <code>AUTO</code> (setting
+<code>TRANSPARENT</code> would strip the background plate), set <code>imageOutputOptions.mimeType</code> to
+<code>image/png</code>, and use <code>thinkingLevel: HIGH</code> with <code>imageSize: 2K</code>. List the
+subjects bottom-to-top in the prompt. The docs describe the typical 1 + 3&ndash;6 split; they do not promise
+an exact layer count, so build for a range rather than a fixed number.</p>
+<p>One practical consequence: 8K RGBA PNGs can be 80&ndash;155 MB, which is worth checking before a large
+transparent plate goes behind a web page.</p>
+
+<h3>Object segmentation</h3>
+<p>Segmentation is what makes the plates useful. Name the object you want isolated, and the model can return
+it as its own transparent layer instead of a region of one flat image. Combined with the background plate,
+that is the raw material for parallax, print separations or a product cutout you can reposition.</p>
+
+<h3 id="layers">Editable layered SVG with live text</h3>
+<p>Set <code>imageConfig.task</code> to <code>SVG_LAYERING</code> and the model returns a self-contained SVG
+whose copy stays as live <code>&lt;text&gt;</code> and whose artwork is grouped into named
+<code>&lt;g&gt;</code> elements. Google&rsquo;s docs say you can then edit or translate copy, change fonts or
+colours, and reposition layers in a browser or design editor without another model call. Of the models in the
+capability docs, only <code>gemini-nano-banana-3</code> is listed for this task.</p>
+<p>The response format is strict: parts arrive as <code>[image/svg+xml, image/png]</code>, SVG first and
+flattened preview second. If the SVG part is omitted you still get the PNG, so test the part MIME type rather
+than assuming the first part is the editable file. Input for image-to-SVG can be PNG, JPEG or WebP; a GIF or
+another raster format causes the service to omit the SVG part. The
+<a href="/prompts/image-to-svg/">image-to-SVG prompt</a> covers the input side.</p>
+<p>Prompting matters more here than for plain image generation. Ask explicitly for an inpainted background,
+movable foreground object layers and live editable text; quote every heading and subheading verbatim; and
+name typefaces that exist on Google Fonts so the text renders consistently elsewhere. The
+<a href="/prompts/svg-layered-poster/">layered poster prompt</a> is a full worked example.</p>
+<div class="aside">
+<h4>Accessibility side effect</h4>
+<p>Because the words stay text instead of outlines, they can be selected, searched and translated, and the
+file stays smaller than a raster image of the same poster. Google&rsquo;s docs promise editability, not an
+accessibility guarantee, so test the exported file in the formats your audience actually opens.</p>
+</div>
+<p>The task is single-turn and generation can take minutes, so Google&rsquo;s docs tell you to set an HTTP
+client timeout of at least 300 seconds. The <a href="/api/">API guide</a> walks through the request body and
+the parsing trap.</p>
+
+<h3>Upscaling to 2K, 4K and 8K</h3>
+<p>Plain image generation supports 1K, 2K, 4K and 8K output, and upscaling is its own task. For layered SVG
+the rule is different: embedded raster layers cap at 2K, and a 4K or 8K request only upsamples the flattened
+composite PNG preview. If the deliverable is the SVG, plan around 2K layers and treat the larger preview as a
+viewing convenience. <a href="/prompts/">The prompt library</a> keeps the working parameters next to each
+recipe.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="pricing">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>What it costs</h2>
+<p>Nano Banana 3 image output is billed at <b>$30 per million image tokens</b> on the standard tier and half
+that on batch. The verified per-image prices are below; the token counts per image are Google&rsquo;s
+figures.</p>
+<div class="table-wrap"><table><thead><tr><th>Resolution</th><th>Pixels</th><th class="num">Tokens per image</th><th class="num">Standard</th><th class="num">Batch</th></tr></thead><tbody><tr><td>1K</td><td>1024&times;1024</td><td class="num">1,120</td><td class="num">$0.0336</td><td class="num">$0.0168</td></tr><tr><td>2K</td><td>2048&times;2048</td><td class="num">1,680</td><td class="num">$0.0504</td><td class="num">$0.0252</td></tr><tr><td>4K</td><td>4096&times;4096</td><td class="num">3,780</td><td class="num">$0.113</td><td class="num">$0.0567</td></tr><tr><td>8K</td><td>8192&times;8192</td><td class="num">11,340</td><td class="num">$0.3402</td><td class="num">$0.1701</td></tr></tbody></table></div>
+<p class="note">Prices are USD from Google&rsquo;s pricing page, retrieved 9 December 2026. Batch is half the
+standard rate.</p>
+<p>Layered SVG is not a separate price tier. Each embedded raster image layer bills as an output image at its
+resolution tier, the flattened composite PNG preview is free at <b>0 image tokens</b>, and pure-vector SVGs
+and unchanged input images also incur 0 image tokens. SVG markup and text bill as output text and thinking
+tokens. A layered SVG that embeds four 2K raster layers therefore bills about <b>$0.2016</b>
+(4 &times; $0.0504), not one image. The <a href="/pricing/">pricing calculator</a> turns that into the cost of
+a whole run, and the <a href="/vs/nano-banana-pro/">comparison with Nano Banana Pro</a> shows the same run on
+both models.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="limits">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>What it will not do</h2>
+<p>These are the boundaries Google&rsquo;s docs state. They matter more than the feature list when you are
+planning a run.</p>
+<ul class="ticks">
+<li><b>Multi-turn SVG editing.</b> The SVG task is single-turn only. Plan one request, then edit the file
+yourself or in the <a href="/svg-layering/">studio</a>.</li>
+<li><b>4K or 8K editable layers.</b> Embedded raster layers cap at 2K. Larger requests only upscale the
+composite preview.</li>
+<li><b>Masks, a bundled upscale, or search grounding.</b> SVG layering is incompatible with binary masks
+(<code>BASE_IMAGE</code>/<code>MASK</code>), <code>task: &quot;UPSCALE&quot;</code>, Grounding with Google
+Search, Google Image Search and code execution.</li>
+<li><b>Transparent JPEG.</b> <code>TRANSPARENT</code> plus <code>image/jpeg</code> returns HTTP 400
+<code>INVALID_ARGUMENT</code>.</li>
+<li><b>A fixed layer count.</b> Layer decomposition typically returns one background plate plus three to six
+foreground plates. The docs do not guarantee an exact number.</li>
+<li><b>GIF input for image-to-SVG.</b> PNG, JPEG and WebP are accepted; GIF and other raster formats cause
+the SVG part to be omitted.</li>
+<li><b>Free API quota.</b> Nano Banana 3 is paid-tier only.</li>
+<li><b>A short client timeout.</b> Generation can take minutes, and the docs recommend an HTTP timeout of at
+least 300 seconds rather than the client default.</li>
+<li><b>Clean translucent materials.</b> Glass, smoke, steam and water can show colour spill, and transparent
+outputs see higher safety and recitation block rates.</li>
+<li><b>Small 8K transparent files.</b> An 8K RGBA PNG can be 80&ndash;155 MB.</li>
+</ul>
+
+    </div>
+  </div>
+</section><section class="block" id="try">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>How to try it</h2>
+<p>There are three practical routes, and none of them includes free API quota for Nano Banana 3.</p>
+<ul class="ticks">
+<li><b>The Gemini app.</b> The model is available to try in Google&rsquo;s consumer app, which is the
+quickest way to see output without setting up a cloud project.</li>
+<li><b>Google AI Studio interface.</b> You can run prompts in the browser UI to evaluate output before wiring
+up a key. The pricing page still lists Nano Banana 3 as not free-tier.</li>
+<li><b>A paid API key.</b> Use the Vertex endpoint with an OAuth bearer token and
+<code>locations/global</code>. The full request body and Python snippet are in the
+<a href="/api/">API guide</a>.</li>
+</ul>
+<div class="callout warn"><h4>No free API quota</h4><p>Google&rsquo;s pricing page lists Nano Banana 3 as not available on the free tier, and there is no separate free tier for <code>SVG_LAYERING</code>. The same table lists Nano Banana 2 and Nano Banana 2 Lite with free-tier access if you need a free API for exploration.</p></div>
+
+    </div>
+  </div>
+</section><section class="block" id="sources">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Sources</h2>
+<p>Every technical claim on this page traces to one of these pages, retrieved 9 December 2026. The model id,
+release date, specs, capability limits and prices all come from this list.</p>
+<ol>
+<li><a href="https://deepmind.google/models/nano-banana-3/">deepmind.google/models/nano-banana-3/</a> &mdash;
+model card, published 8 December 2026: name, release date and positioning.</li>
+<li><a href="https://deepmind.google/models/nano-banana/nano-banana-3/">deepmind.google/models/nano-banana/nano-banana-3/</a>
+&mdash; tagline used on this page: &ldquo;Our best and most precise image model yet.&rdquo;</li>
+<li><a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering">docs.cloud.google.com/gemini/platform/models/capabilities/svg-layering</a>
+&mdash; editable layered SVG: parameters, limits, billing and prompting rules.</li>
+<li><a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images">docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images</a>
+&mdash; transparency, raster layer decomposition and their limits.</li>
+<li><a href="https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3">docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3</a>
+&mdash; model reference: id, inputs, 131,072-token limit, thinking levels.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/pricing">ai.google.dev/gemini-api/docs/pricing</a> &mdash;
+token prices, per-image prices, feature list and free-tier status.</li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/">blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/</a>
+&mdash; launch announcement.</li>
+<li><a href="https://docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3">docs.cloud.google.com/gemini/platform/models/guides/gemini-nano-banana-3</a>
+&mdash; developer guide: endpoint, authentication and request shape.</li>
+</ol>
+<p class="note">The <a href="/api/">API guide</a> also uses one third-party source (an API overview published
+9 December 2026). It is labelled there as third-party and is not used for any claim on this page.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="faq">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Questions, answered</h2>
+<div class="faq"><details><summary>What is Nano Banana 3?</summary><div class="a"><p>Nano Banana 3 is Google DeepMind&rsquo;s image generation and conversational editing model, released on 8 December 2026. Its model id is <code>gemini-nano-banana-3</code>. It accepts text, image and video input, outputs images from 1K to 8K, and is the only model Google&rsquo;s capability docs list for editable layered SVG.</p></div></details><details><summary>Is Nano Banana 3 free?</summary><div class="a"><p>The API is not. Google&rsquo;s pricing page lists Nano Banana 3 as not available on the free tier. You can still try it in the Gemini app and in the Google AI Studio interface, but API calls need a paid key. For a free API tier, the same pricing table lists Nano Banana 2 and Nano Banana 2 Lite as free-tier options.</p></div></details><details><summary>Does it really return editable SVG?</summary><div class="a"><p>Yes, when you ask for it with <code>imageConfig.task: &quot;SVG_LAYERING&quot;</code>. The response is a self-contained SVG with live <code>&lt;text&gt;</code> and named <code>&lt;g&gt;</code> groups, plus a flattened PNG preview. Google&rsquo;s docs say you can edit or translate copy, change fonts and colours, and reposition layers in a browser or design editor without another model call.</p></div></details><details><summary>What resolution can a layered SVG be?</summary><div class="a"><p>It defaults to <b>2K</b> when <code>imageSize</code> is omitted, and it supports 1K, 2K, or a custom <code>WIDTHxHEIGHT</code> up to 2K across the 14 preset aspect ratios. Embedded raster layers cap at 2K. A request for 4K or 8K only upsamples the flattened composite PNG preview, not the embedded layers.</p></div></details><details><summary>How is a layered SVG billed?</summary><div class="a"><p>There is no separate pricing tier for <code>svg_layering</code>. Each embedded raster image layer bills as an output image at its resolution tier; the flattened composite preview is free at 0 image tokens; pure-vector SVGs and unchanged input images also incur 0 image tokens. SVG markup and text bill as output text and thinking tokens.</p></div></details><details><summary>Can I get transparent PNGs from it?</summary><div class="a"><p>Yes. Set <code>imageConfig.background</code> to <code>TRANSPARENT</code> and ask for <code>image/png</code>, and the output is a four-channel RGBA PNG. Asking for <code>image/jpeg</code> with <code>TRANSPARENT</code> fails with HTTP 400 <code>INVALID_ARGUMENT</code> because JPEG has no alpha channel. Raster layer decomposition is prompt-driven and typically returns one opaque background plate plus three to six aligned transparent plates; leave <code>background</code> on <code>AUTO</code> for that.</p></div></details><details><summary>What is SVG layering incompatible with?</summary><div class="a"><p>Google&rsquo;s docs list binary masks (<code>BASE_IMAGE</code>/<code>MASK</code>), <code>task: &quot;UPSCALE&quot;</code>, Grounding with Google Search, Google Image Search and code execution as incompatible with it. The task is single-turn only and can take minutes, so set an HTTP client timeout of at least 300 seconds.</p></div></details><details><summary>Is getnanobanana3.com affiliated with Google?</summary><div class="a"><p>No. This is an independent field guide to Nano Banana 3. Nothing here is published by Google, DeepMind or the Gemini team, and every technical claim links back to a Google source on <a href="/what-is-nano-banana-3/#sources">the sources list</a>.</p></div></details></div>
+
+    </div>
+  </div>
+</section>
+<section class="block tight">
+  <div class="wrap">
+    <p class="note">Technical facts checked against Google's documentation, 9 December 2026. Prices can change.</p>
+  </div>
+</section>
+<section class="block tight">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>The explainer is the easy part. Keeping the layers is the point.</h2>
+        <p>Open the studio, load the generated poster, retype the headline and export an SVG your designer will accept.</p>
+        
+      </div>
+      <a class="btn" href="/svg-layering/">Open the studio</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><b>nano</b>banana<b>3</b></div>
+        <p class="foot-note">An independent field guide to Nano Banana 3 &mdash; what it does, what it costs,
+        and how to keep the layers instead of the flat picture.</p>
+        <p class="foot-note">Not affiliated with Google, DeepMind or Gemini. Some outbound links may be
+        affiliate links; they never change what we recommend.</p>
+      </div>
+      <div>
+        <h4>Start here</h4>
+        <ul>
+          <li><a href="/what-is-nano-banana-3/">What Nano Banana 3 is</a></li>
+          <li><a href="/svg-layering/">The layered SVG studio</a></li>
+          <li><a href="/prompts/">Prompt library</a></li>
+          <li><a href="/templates/">Free poster template</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="/api/">API guide</a></li>
+          <li><a href="/pricing/">Pricing calculator</a></li>
+          <li><a href="/vs/nano-banana-pro/">vs Nano Banana Pro</a></li>
+          <li><a href="/what-is-nano-banana-3/#sources">Sources &amp; updates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Do this first</h4>
+        <ul>
+          <li><a href="/prompts/svg-layered-poster/">The poster prompt</a></li>
+          <li><a href="/assets/svg/vibe-poster.svg" download>Download the SVG</a></li>
+          <li><a href="/prompts/image-to-svg/">Turn a flat image into SVG</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-fine">
+      <span>&copy; 2026 getnanobanana3.com &middot; Updated 9 December 2026</span>
+      <span>Made for people who would rather edit the text than regenerate the poster.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana 3 image to SVG: the conversion recipe</title>
+<meta name="description" content="Turn a flat PNG, JPEG or WebP poster or logo into an editable layered SVG with Nano Banana 3: prompt, parameters, accepted formats and the traps that fail quietly.">
+<link rel="canonical" href="https://getnanobanana3.com/prompts/image-to-svg/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="getnanobanana3">
+<meta property="og:title" content="Nano Banana 3 image to SVG: the conversion recipe">
+<meta property="og:description" content="Turn a flat PNG, JPEG or WebP poster or logo into an editable layered SVG with Nano Banana 3: prompt, parameters, accepted formats and the traps that fail quietly.">
+<meta property="og:url" content="https://getnanobanana3.com/prompts/image-to-svg/">
+<meta property="og:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nano Banana 3 image to SVG: the conversion recipe">
+<meta name="twitter:description" content="Turn a flat PNG, JPEG or WebP poster or logo into an editable layered SVG with Nano Banana 3: prompt, parameters, accepted formats and the traps that fail quietly.">
+<meta name="twitter:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Nano Banana 3 image to SVG","description":"Convert a flat poster or logo into an editable layered SVG with Nano Banana 3.","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"getnanobanana3"},"publisher":{"@type":"Organization","name":"getnanobanana3"},"mainEntityOfPage":"https://getnanobanana3.com/prompts/image-to-svg/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getnanobanana3.com/"},{"@type":"ListItem","position":2,"name":"Prompts","item":"https://getnanobanana3.com/prompts/"},{"@type":"ListItem","position":3,"name":"Image to SVG","item":"https://getnanobanana3.com/prompts/image-to-svg/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I convert a GIF?","acceptedAnswer":{"@type":"Answer","text":"No. The task accepts PNG, JPEG or WebP as input; GIF and other raster formats cause the service to omit the SVG part. You still get the composite PNG preview, so it looks like a quiet failure. Export one static frame as PNG and send that instead."}},{"@type":"Question","name":"What happens if the SVG part is missing?","acceptedAnswer":{"@type":"Answer","text":"The response still contains a composite PNG preview, so it looks like the call worked. It did not: the editable part is absent. Check each part’s mime type and only treat image/svg+xml as a success."}},{"@type":"Question","name":"Is the result fully vector?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Text the model separated arrives as live <text> and layers come back as named <g> groups, but artwork it keeps as a picture is an embedded raster image inside the SVG, capped at 2K. It is an editable layered file, not a guarantee that every shape became a path."}},{"@type":"Question","name":"Can I combine it with masks, upscaling or search grounding?","acceptedAnswer":{"@type":"Answer","text":"No. Layered SVG is incompatible with binary masks ( BASE_IMAGE / MASK ), task: UPSCALE , Grounding with Google Search, Google Image Search and code execution. Run those jobs in separate calls."}}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="getnanobanana3 home"><span><b>nano</b><i>banana</i><b>3</b></span><span class="dot" aria-hidden="true"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li class="nav-item"><a class="nav-link" href="/what-is-nano-banana-3/">What it is</a></li><li class="nav-item"><a class="nav-link" href="/svg-layering/">SVG studio</a></li><li class="nav-item"><a class="nav-link on" href="/prompts/" aria-current="page">Prompts</a></li><li class="nav-item"><a class="nav-link" href="/pricing/">Pricing</a></li><li class="nav-item"><a class="nav-link" href="/api/">API</a></li>
+      <li class="nav-item"><a class="nav-cta" href="/svg-layering/">Open the studio</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/prompts/">Prompts</a><span>/</span><b>Image to SVG</b></div></nav>
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Recipe 02 · Image to SVG</p>
+    <h1 class="display">Image to SVG: turn a flat file into <em>editable</em> layers.</h1>
+    <p class="lede">Nano Banana 3 can take a poster or logo you already have and hand back a layered SVG &mdash; live text, named groups, movable artwork. It is a conversion with real limits, and the limits are the useful part.</p>
+    <div class="meta"><span>PNG / JPEG / WebP</span><span>svg_layering</span><span>Single turn</span><span>2K layer cap</span></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">The prompt</span>
+      <h2 class="sec">The conversion prompt</h2>
+      <p>The prompt names the three things you want back: an inpainted background, movable foreground objects and
+      live text. It also asks for every line of copy verbatim, because the conversion only keeps what you ask it to
+      keep.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="code"><div class="code-top"><span class="f"><b>prompt</b> I2SVG — convert a flat poster</span><button class="copy" type="button" data-copy="#code-8">Copy</button></div><pre><code id="code-8">Convert this poster into an editable layered SVG. Split it into an inpainted background layer,
+movable foreground object layers, and live editable text. Keep every line of copy verbatim and
+as a separate text element so I can retype it without touching the artwork.</code></pre></div>
+        <p class="note">Attach the source image in the same turn. The task is single-turn only, so there is no
+        follow-up call to correct a missing layer &mdash; put everything you want in this one prompt.</p>
+      </div>
+      <div>
+        <div class="aside">
+          <h4>Accepted input</h4>
+          <p><code>image/png</code>, <code>image/jpeg</code>, <code>image/webp</code>.</p>
+          <p>A GIF does not fail loudly. The service omits the SVG part and returns the composite PNG preview, so
+          the call looks successful. Export the frame you want as PNG first.</p>
+          <p>The input can be a poster, a logo, a slide or a flat design export &mdash; anything you can save as one
+          of those three formats.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Parameters</span>
+      <h2 class="sec">One task flag, three input formats</h2>
+      <p>The task is the same layered-SVG flag as the poster recipe. What changes is that the content part carries
+      an image as well as a prompt.</p>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>What we set</th><th>What it does</th></tr></thead><tbody><tr><td><code>task</code></td><td><code>svg_layering</code></td><td>Tells the model the output is a layered SVG, not one picture.</td></tr><tr><td>image input</td><td>PNG, JPEG or WebP</td><td>The flat source: a poster, a logo, a slide export.</td></tr><tr><td><code>thinking_level</code></td><td><code>high</code></td><td>More planning budget for separating text from artwork.</td></tr><tr><td><code>image_size</code></td><td><code>2K</code></td><td>The default for the task, and the ceiling for embedded raster layers.</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">Google&rsquo;s docs list exactly one model for the task:
+    <code>gemini-nano-banana-3</code> on <code>locations/global</code>. It is single-turn only, and generation
+    takes minutes &mdash; set the HTTP client timeout to at least 300 seconds. A short timeout cancels a request
+    that was still working.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Before and after</span>
+      <h2 class="sec">What actually changes in the file</h2>
+      <p>A conversion is not a tracing pass. It re-describes the image as layers, and some of those layers are text
+      while others are still pictures.</p>
+    </div>
+    <div class="split">
+      <div class="prose">
+        <p><b>Editable after conversion:</b></p>
+        <ul>
+          <li><b>Live text.</b> Every line the model kept as <code>&lt;text&gt;</code> can be retyped, translated,
+          restyled or recolored without touching the artwork.</li>
+          <li><b>Named groups.</b> <code>&lt;g&gt;</code> elements you can move, hide, reorder or scale in a browser
+          or in Figma.</li>
+          <li><b>Vector shapes.</b> Fills and strokes you can change with one attribute.</li>
+          <li><b>No second model call.</b> Google&rsquo;s docs describe editing the returned SVG in a browser or
+          design editor without another model call.</li>
+        </ul>
+        <p><b>Not editable, or editable only as a picture:</b></p>
+        <ul>
+          <li><b>Embedded raster layers.</b> Artwork the model keeps as an embedded image is still a picture inside
+          the SVG. You can move or replace that layer, but you cannot recolor its pixels.</li>
+          <li><b>The 2K ceiling.</b> Embedded raster layers cap at 2K; asking for 4K or 8K upsamples the flattened
+          preview only, not the layers inside the file.</li>
+          <li><b>Detail it merged.</b> If two elements come back in one group, ungroup and redraw them by hand. The
+          prompt cannot un-merge what the file already committed.</li>
+          <li><b>Copy it could not isolate.</b> Any line that ends up inside the artwork&rsquo;s raster layer has to
+          be retyped over the top.</li>
+        </ul>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="card static">
+          <span class="num">before &mdash; flat file</span>
+          <div class="mono tiny" style="line-height:2;color:var(--muted)">
+            poster.jpg<br>
+            1 layer<br>
+            headline baked into pixels<br>
+            change one word &rarr; redraw
+          </div>
+        </div>
+        <div class="card static" style="border-color:var(--ink)">
+          <span class="num">after &mdash; layered SVG</span>
+          <div class="mono tiny" style="line-height:2;color:var(--ink-2)">
+            poster.svg<br>
+            named groups &middot; live text<br>
+            background, objects, copy<br>
+            change one word &rarr; change one word
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Traps</span>
+      <h2 class="sec">Four ways the call goes wrong quietly</h2>
+      <p>None of these throw a clear error. They return something that looks like a result, which is worse.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="callout warn"><h4>GIF in, no SVG out</h4><p>Input is limited to PNG, JPEG and WebP. Feed it a GIF and the service omits the SVG part; you get the composite PNG preview and no layers. Convert a static frame to PNG first.</p></div>
+      <div class="callout warn"><h4>Not compatible with masks or upscaling</h4><p>Layered SVG does not combine with binary masks (<code>BASE_IMAGE</code>/<code>MASK</code>), <code>task: UPSCALE</code>, Grounding with Google Search, Google Image Search or code execution. Split the work into separate calls.</p></div>
+      <div class="callout warn"><h4>One turn, several minutes</h4><p>The task is single-turn only. Set an HTTP client timeout of at least 300 seconds; a short timeout cancels a request that was still working, and you have no partial file to show for it.</p></div>
+      <div class="callout tip"><h4>Check the parts, then do not as_image() it</h4><p>Parts arrive in strict order: <code>image/svg+xml</code> first, <code>image/png</code> second. If the SVG part is missing you still get a preview, so check the mime type. In Python, do not call <code>part.as_image()</code> on the SVG bytes &mdash; Pillow raises <code>UnidentifiedImageError</code>. Read <code>inline_data</code> or <code>file_data</code> directly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Questions</span>
+      <h2 class="sec">The honest answers</h2>
+    </div>
+    <div class="wrap-narrow" style="padding:0"><div class="faq"><details><summary>Can I convert a GIF?</summary><div class="a"><p>No. The task accepts <b>PNG, JPEG or WebP</b> as input; GIF and other raster formats cause the service to omit the SVG part. You still get the composite PNG preview, so it looks like a quiet failure. Export one static frame as PNG and send that instead.</p></div></details><details><summary>What happens if the SVG part is missing?</summary><div class="a"><p>The response still contains a composite PNG preview, so it looks like the call worked. It did not: the editable part is absent. Check each part&rsquo;s mime type and only treat <code>image/svg+xml</code> as a success.</p></div></details><details><summary>Is the result fully vector?</summary><div class="a"><p>Not necessarily. Text the model separated arrives as live <code>&lt;text&gt;</code> and layers come back as named <code>&lt;g&gt;</code> groups, but artwork it keeps as a picture is an embedded raster image inside the SVG, capped at 2K. It is an editable layered file, not a guarantee that every shape became a path.</p></div></details><details><summary>Can I combine it with masks, upscaling or search grounding?</summary><div class="a"><p>No. Layered SVG is incompatible with binary masks (<code>BASE_IMAGE</code>/<code>MASK</code>), <code>task: UPSCALE</code>, Grounding with Google Search, Google Image Search and code execution. Run those jobs in separate calls.</p></div></details></div></div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <p class="note">Fact-checked against Google's documentation, 9 December 2026.</p>
+    <div class="band">
+      <div>
+        <h2>Drop the converted file into the studio.</h2>
+        <p>Load the SVG, find the headline group, retype it, export. If the text came back live, that is a two-minute edit instead of a new generation.</p>
+        
+      </div>
+      <a class="btn" href="/svg-layering/">Open the studio</a>
+    </div>
+    <p class="note" style="margin-top:14px">Sending this from code? <a href="/api/">The API guide</a> has the
+    Vertex and Interactions request shapes, including the image part.</p>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><b>nano</b>banana<b>3</b></div>
+        <p class="foot-note">An independent field guide to Nano Banana 3 &mdash; what it does, what it costs,
+        and how to keep the layers instead of the flat picture.</p>
+        <p class="foot-note">Not affiliated with Google, DeepMind or Gemini. Some outbound links may be
+        affiliate links; they never change what we recommend.</p>
+      </div>
+      <div>
+        <h4>Start here</h4>
+        <ul>
+          <li><a href="/what-is-nano-banana-3/">What Nano Banana 3 is</a></li>
+          <li><a href="/svg-layering/">The layered SVG studio</a></li>
+          <li><a href="/prompts/">Prompt library</a></li>
+          <li><a href="/templates/">Free poster template</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="/api/">API guide</a></li>
+          <li><a href="/pricing/">Pricing calculator</a></li>
+          <li><a href="/vs/nano-banana-pro/">vs Nano Banana Pro</a></li>
+          <li><a href="/what-is-nano-banana-3/#sources">Sources &amp; updates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Do this first</h4>
+        <ul>
+          <li><a href="/prompts/svg-layered-poster/">The poster prompt</a></li>
+          <li><a href="/assets/svg/vibe-poster.svg" download>Download the SVG</a></li>
+          <li><a href="/prompts/image-to-svg/">Turn a flat image into SVG</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-fine">
+      <span>&copy; 2026 getnanobanana3.com &middot; Updated 9 December 2026</span>
+      <span>Made for people who would rather edit the text than regenerate the poster.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

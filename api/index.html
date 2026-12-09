@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana 3 API Guide: SVG_LAYERING, Timeouts, Parsing</title>
+<meta name="description" content="Nano Banana 3 API guide: the Vertex endpoint, SVG_LAYERING request body, Python SDK snippet with a 300 s timeout, response parsing, and the as_image trap.">
+<link rel="canonical" href="https://getnanobanana3.com/api/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="getnanobanana3">
+<meta property="og:title" content="Nano Banana 3 API Guide: SVG_LAYERING, Timeouts, Parsing">
+<meta property="og:description" content="Nano Banana 3 API guide: the Vertex endpoint, SVG_LAYERING request body, Python SDK snippet with a 300 s timeout, response parsing, and the as_image trap.">
+<meta property="og:url" content="https://getnanobanana3.com/api/">
+<meta property="og:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nano Banana 3 API Guide: SVG_LAYERING, Timeouts, Parsing">
+<meta name="twitter:description" content="Nano Banana 3 API guide: the Vertex endpoint, SVG_LAYERING request body, Python SDK snippet with a 300 s timeout, response parsing, and the as_image trap.">
+<meta name="twitter:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the Nano Banana 3 API endpoint?","acceptedAnswer":{"@type":"Answer","text":"The Vertex endpoint is POST https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-nano-banana-3:generateContent , authenticated with an OAuth 2.0 bearer token. The SVG task runs on locations/global . The call is a unary generateContent , not a stream, and it is single-turn."}},{"@type":"Question","name":"Why did my request return only a PNG?","acceptedAnswer":{"@type":"Answer","text":"Parts arrive as [image/svg+xml, image/png] , and the SVG part can be omitted while a composite PNG preview is still returned. Check the part MIME type before you use it. A common cause is the input format: image-to-SVG accepts PNG, JPEG and WebP, and a GIF or other raster format causes the service to omit the SVG part."}},{"@type":"Question","name":"Why does part.as_image() raise UnidentifiedImageError?","acceptedAnswer":{"@type":"Answer","text":"An SVG part is XML, not a raster image. Passing those bytes to part.as_image() raises UnidentifiedImageError because Pillow cannot identify the format. Keep the SVG bytes and parse the XML; restrict as_image() to the image/png preview part."}},{"@type":"Question","name":"What timeout should I set?","acceptedAnswer":{"@type":"Answer","text":"At least 300 seconds for SVG layering. In the Python SDK that is types.HttpOptions(timeout=300_000) , in milliseconds. Google’s docs say generation takes minutes, so a short default can end the request before the SVG arrives."}},{"@type":"Question","name":"Is there a free API tier for Nano Banana 3?","acceptedAnswer":{"@type":"Answer","text":"No. Google’s pricing page lists it as paid-tier only. There is also no separate pricing tier for svg_layering : each embedded raster layer bills as an output image at its resolution tier, the composite preview is free at 0 image tokens, and SVG markup and text bill as output text and thinking tokens."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Nano Banana 3 API Guide: SVG_LAYERING, Timeouts, Parsing","description":"Endpoint, request body, Python SDK call, response parsing and hard limits for Nano Banana 3 SVG layering.","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"getnanobanana3"},"publisher":{"@type":"Organization","name":"getnanobanana3"},"mainEntityOfPage":"https://getnanobanana3.com/api/"}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="getnanobanana3 home"><span><b>nano</b><i>banana</i><b>3</b></span><span class="dot" aria-hidden="true"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li class="nav-item"><a class="nav-link" href="/what-is-nano-banana-3/">What it is</a></li><li class="nav-item"><a class="nav-link" href="/svg-layering/">SVG studio</a></li><li class="nav-item"><a class="nav-link" href="/prompts/">Prompts</a></li><li class="nav-item"><a class="nav-link" href="/pricing/">Pricing</a></li><li class="nav-item"><a class="nav-link on" href="/api/" aria-current="page">API</a></li>
+      <li class="nav-item"><a class="nav-cta" href="/svg-layering/">Open the studio</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a><span>/</span><b>API</b></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Developer guide &amp;middot; updated 9 December 2026</p>
+    <h1 class="display">The Nano Banana 3 <em>API</em></h1>
+    <p class="lede">One Vertex endpoint, one task flag that changes the response from a picture into a file, and three defaults that quietly change what comes back. This guide covers the request body, the Python SDK call with a 300-second timeout, response parsing, and the limits that break runs.</p>
+    <div class="meta"><span>Vertex generateContent</span><span>gemini-nano-banana-3</span><span>locations/global</span><span>300 s timeout</span></div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>The endpoint, at a glance</h2>
+<p>Everything below is the Vertex path documented in Google&rsquo;s developer guide. The Gemini Developer API
+uses a different shape, and that one is third-party documented; it is separated into its own section further
+down.</p>
+<dl class="kv">
+<dt>Method</dt><dd><code>POST</code> &mdash; unary <code>generateContent</code></dd>
+<dt>Host</dt><dd><code>aiplatform.googleapis.com</code></dd>
+<dt>Path</dt><dd><code>/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-nano-banana-3:generateContent</code></dd>
+<dt>Auth</dt><dd>OAuth 2.0 bearer token in the <code>Authorization</code> header</dd>
+<dt>Region</dt><dd><code>locations/global</code></dd>
+<dt>Timeout</dt><dd>at least 300 seconds for SVG layering</dd>
+<dt>Billing</dt><dd>paid tier only; no free API quota</dd>
+</dl>
+<div class="code"><div class="code-top"><span class="f"><b>http</b> The whole call, in three lines</span><button class="copy" type="button" data-copy="#code-1">Copy</button></div><pre><code id="code-1">POST https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-nano-banana-3:generateContent
+Authorization: Bearer &lt;access token&gt;
+Content-Type: application/json</code></pre></div>
+<p>The request is unary: one prompt in, one response with parts out. It is also single-turn, so there is no
+conversation to continue inside the call. Generation can take minutes, which is why the timeout belongs in
+the client configuration rather than in a retry loop.</p>
+<p>For the model-level facts behind the endpoint &mdash; id, inputs, token limit, thinking levels &mdash; see
+<a href="/what-is-nano-banana-3/#specs">the specs table</a>.</p>
+
+    </div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>The request body that returns a layered SVG</h2>
+<p>Three parts of this body do the work. <code>responseModalities</code> asks for both text and image,
+<code>imageConfig.task</code> selects SVG layering, and <code>outputConfig.outputUriPrefix</code> points at
+the Cloud Storage prefix where generated files are written.</p>
+<div class="code"><div class="code-top"><span class="f"><b>json</b> SVG layering request</span><button class="copy" type="button" data-copy="#code-2">Copy</button></div><pre><code id="code-2">{
+  &quot;contents&quot;: [
+    {&quot;role&quot;: &quot;user&quot;, &quot;parts&quot;: [{&quot;text&quot;: &quot;&lt;prompt&gt;&quot;}]}
+  ],
+  &quot;generationConfig&quot;: {
+    &quot;responseModalities&quot;: [&quot;TEXT&quot;, &quot;IMAGE&quot;],
+    &quot;imageConfig&quot;: {
+      &quot;task&quot;: &quot;SVG_LAYERING&quot;,
+      &quot;aspectRatio&quot;: &quot;3:4&quot;,
+      &quot;imageSize&quot;: &quot;2K&quot;
+    }
+  },
+  &quot;outputConfig&quot;: {&quot;outputUriPrefix&quot;: &quot;gs://BUCKET/svg-outputs/&quot;}
+}</code></pre></div>
+<p><code>imageConfig.imageSize</code> is optional. When it is omitted for SVG layering, the request defaults
+to <b>2K</b> &mdash; unlike plain image generation, which defaults to 1K. <code>aspectRatio</code> can be any
+of the 14 preset ratios, and you can pass a custom <code>WIDTHxHEIGHT</code> up to 2K instead.</p>
+<p>To get transparent raster output, set <code>imageConfig.background</code> to <code>TRANSPARENT</code> and
+ask for <code>image/png</code>. The same flag with <code>image/jpeg</code> returns HTTP 400
+<code>INVALID_ARGUMENT</code>.</p>
+
+    </div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>The Python SDK call</h2>
+<p><code>enterprise=True</code> with <code>location="global"</code> puts the client on Vertex.
+<code>types.ImageTask.SVG_LAYERING</code> is the enum form of the task flag, and
+<code>types.HttpOptions(timeout=300_000)</code> sets the timeout in milliseconds &mdash; 300 seconds, the
+minimum Google&rsquo;s docs recommend because generation takes minutes.</p>
+<div class="code"><div class="code-top"><span class="f"><b>python</b> Python, Google Gen AI SDK</span><button class="copy" type="button" data-copy="#code-3">Copy</button></div><pre><code id="code-3">from google import genai
+from google.genai import types
+
+client = genai.Client(enterprise=True, project=PID, location=&quot;global&quot;,
+                      http_options=types.HttpOptions(timeout=300_000))
+resp = client.models.generate_content(
+    model=&quot;gemini-nano-banana-3&quot;,
+    contents=&quot;...prompt...&quot;,
+    config=types.GenerateContentConfig(
+        response_modalities=[&quot;TEXT&quot;, &quot;IMAGE&quot;],
+        image_config=types.ImageConfig(
+            task=types.ImageTask.SVG_LAYERING,
+            aspect_ratio=&quot;3:4&quot;, image_size=&quot;2K&quot;),
+        generation_output_config=types.GenerationOutputConfig(
+            output_uri_prefix=f&quot;gs://{bucket}/svg-outputs/&quot;)))</code></pre></div>
+<p>The output prefix is where the generated files land, so use a bucket your service account can write to.
+The layered SVG itself is a self-contained file; the raster preview comes back beside it.</p>
+
+    </div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Reading the response</h2>
+<p>Parts come back in a strict order: <code>[image/svg+xml, image/png]</code>. The first part is the editable
+file, the second is a flattened preview. If the SVG part is missing you still get the preview, so test the
+MIME type rather than trusting position.</p>
+<div class="code"><div class="code-top"><span class="f"><b>python</b> Checking the part type (outline)</span><button class="copy" type="button" data-copy="#code-4">Copy</button></div><pre><code id="code-4"># Parts arrive in the order [image/svg+xml, image/png].
+mime = part.inline_data.mime_type or part.file_data.mime_type
+
+# &quot;image/svg+xml&quot; -&gt; keep the bytes and parse the XML.
+# &quot;image/png&quot;     -&gt; the flattened preview; part.as_image() is safe here only.</code></pre></div>
+<p>Read <code>part.inline_data.mime_type</code> or <code>part.file_data.mime_type</code>, and keep the SVG
+bytes as-is. Do not call <code>part.as_image()</code> on them: that path decodes with Pillow, and an SVG is
+not a raster format, so it raises <code>UnidentifiedImageError</code>.</p>
+<div class="callout warn"><h4>The trap: calling as_image() on SVG bytes</h4><p>An SVG part is XML, not a raster image. Passing those bytes to <code>part.as_image()</code> raises <code>UnidentifiedImageError</code> because Pillow cannot identify the format. Keep the SVG bytes and parse the XML; restrict <code>as_image()</code> to the <code>image/png</code> preview part.</p></div>
+<p>The editable file is the one you keep. <a href="/svg-layering/">The studio</a> opens it directly in a
+browser, so you can check the layers without another model call.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="flags">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Task flags and configuration</h2>
+<p>Three settings do most of the work. The task value is spelled differently by API surface: uppercase
+<code>SVG_LAYERING</code> on Vertex REST and in the Python enum, lowercase <code>svg_layering</code> in the
+Gemini Developer API shape.</p>
+<div class="table-wrap"><table><thead><tr><th>Setting</th><th>Values</th><th>What it does</th><th>Caveat</th></tr></thead><tbody><tr><td><code>imageConfig.task</code></td><td><code>SVG_LAYERING</code> (Vertex, Python <code>types.ImageTask.SVG_LAYERING</code>) or <code>svg_layering</code> (Gemini Developer API)</td><td>Returns an editable layered SVG plus a flattened PNG preview</td><td>Listed for <code>gemini-nano-banana-3</code> only; single-turn</td></tr><tr><td><code>imageConfig.task</code></td><td><code>UPSCALE</code></td><td>Runs the upscale task</td><td>Incompatible with SVG layering</td></tr><tr><td><code>imageConfig.background</code></td><td><code>AUTO</code> (default), <code>TRANSPARENT</code>, <code>OPAQUE</code></td><td>Controls alpha in raster output</td><td><code>TRANSPARENT</code> needs <code>image/png</code>; with <code>image/jpeg</code> it returns HTTP 400 <code>INVALID_ARGUMENT</code>. For layer decomposition, leave it <code>AUTO</code>.</td></tr></tbody></table></div>
+
+    </div>
+  </div>
+</section><section class="block" id="silent">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Three settings that silently change the output</h2>
+
+<h3>1. Leaving out <code>imageSize</code> gives you 2K</h3>
+<p>For SVG layering, omitting <code>imageSize</code> does not fall back to 1K. It defaults to <b>2K</b>. If
+you are comparing runs by eye and wondering why one request produces a larger file than another, check
+whether the size was ever set.</p>
+
+<h3>2. Embedded raster layers are capped at 2K</h3>
+<p>You can ask for 1K, 2K, or a custom <code>WIDTHxHEIGHT</code> up to 2K across the 14 preset aspect ratios,
+but the raster layers embedded in the SVG do not go above 2K. Setting a larger <code>imageSize</code> does
+not buy larger editable layers.</p>
+
+<h3>3. 4K and 8K only upscale the composite preview</h3>
+<p>Requesting 4K or 8K with SVG layering upsamples the flattened composite PNG preview. The embedded SVG
+raster layers stay at their 2K cap. If the deliverable is the SVG, that bigger preview is a viewing
+convenience, not a resolution upgrade.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="limits">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>What the endpoint will not do</h2>
+<ul class="ticks">
+<li><b>Masks in the same call.</b> SVG layering is incompatible with binary masks
+(<code>BASE_IMAGE</code>/<code>MASK</code>).</li>
+<li><b>A bundled upscale.</b> It is incompatible with <code>task: &quot;UPSCALE&quot;</code>.</li>
+<li><b>Search grounding or code execution.</b> It is incompatible with Grounding with Google Search, Google
+Image Search and code execution.</li>
+<li><b>Multi-turn SVG editing.</b> The task is single-turn; there is no follow-up turn inside the same
+request.</li>
+<li><b>Fast responses.</b> Generation can take minutes. Set a client timeout of at least 300 seconds.</li>
+<li><b>Free API quota.</b> Nano Banana 3 is paid-tier only.</li>
+<li><b>GIF input for image-to-SVG.</b> PNG, JPEG and WebP are accepted; GIF and other raster formats cause the
+SVG part to be omitted.</li>
+<li><b>A fixed layer count.</b> Layer decomposition typically returns one background plus three to six plates;
+no exact count is guaranteed.</li>
+<li><b>Transparent JPEG.</b> <code>TRANSPARENT</code> plus <code>image/jpeg</code> returns HTTP 400
+<code>INVALID_ARGUMENT</code>.</li>
+</ul>
+
+    </div>
+  </div>
+</section><section class="block" id="interactions">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Gemini Developer API Interactions shape (third-party documented)</h2>
+<div class="callout warn"><h4>Third-party documentation — verify before shipping</h4><p>The shape below comes from a third-party API overview published 9 December 2026 (source S9). It is not from Google&rsquo;s own documentation, so verify the exact field nesting against Google&rsquo;s image-generation guide before you build on it. Everything else on this page is from Google&rsquo;s developer guide and capability docs.</p></div>
+<p>The Gemini Developer API path is different from Vertex: a <code>/v1beta/interactions</code> endpoint, an
+<code>x-goog-api-key</code> header, a lower-case <code>svg_layering</code> task value, and an
+<code>Api-Revision: 2026-05-20</code> header.</p>
+<div class="code"><div class="code-top"><span class="f"><b>json</b> Interactions API request (third-party documented)</span><button class="copy" type="button" data-copy="#code-5">Copy</button></div><pre><code id="code-5">POST https://generativelanguage.googleapis.com/v1beta/interactions
+headers: x-goog-api-key, Api-Revision: 2026-05-20
+
+{&quot;model&quot;: &quot;gemini-nano-banana-3&quot;,
+ &quot;input&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;&lt;prompt&gt;&quot;}],
+ &quot;generation_config&quot;: {&quot;image_config&quot;: {&quot;task&quot;: &quot;svg_layering&quot;}},
+ &quot;response_modalities&quot;: [&quot;text&quot;, &quot;image&quot;],
+ &quot;response_format&quot;: {&quot;type&quot;: &quot;image&quot;, &quot;aspect_ratio&quot;: &quot;9:16&quot;, &quot;image_size&quot;: &quot;2K&quot;}}</code></pre></div>
+<p>The response is reported as a <code>steps[]</code> array, with images arriving as content blocks of type
+<code>image</code> carrying base64 <code>data</code>. Treat all of that as a lead rather than a contract until
+you have checked it against Google&rsquo;s current docs.</p>
+
+    </div>
+  </div>
+</section><section class="block">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>What a call costs</h2>
+<p>There is no separate pricing tier for SVG layering. Each embedded raster layer bills as an output image at
+its resolution tier, the flattened composite preview is free at 0 image tokens, and pure-vector SVGs and
+unchanged input images also incur 0 image tokens. SVG markup and text bill as output text and thinking
+tokens. The per-image rates and a calculator are on <a href="/pricing/">the pricing page</a>; the request
+side is covered in the <a href="/prompts/svg-layered-poster/">poster recipe</a>.</p>
+
+    </div>
+  </div>
+</section><section class="block" id="faq">
+  <div class="wrap">
+    <div class="prose">
+
+<h2>Questions, answered</h2>
+<div class="faq"><details><summary>What is the Nano Banana 3 API endpoint?</summary><div class="a"><p>The Vertex endpoint is <code>POST https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-nano-banana-3:generateContent</code>, authenticated with an OAuth 2.0 bearer token. The SVG task runs on <code>locations/global</code>. The call is a unary <code>generateContent</code>, not a stream, and it is single-turn.</p></div></details><details><summary>Why did my request return only a PNG?</summary><div class="a"><p>Parts arrive as <code>[image/svg+xml, image/png]</code>, and the SVG part can be omitted while a composite PNG preview is still returned. Check the part MIME type before you use it. A common cause is the input format: image-to-SVG accepts PNG, JPEG and WebP, and a GIF or other raster format causes the service to omit the SVG part.</p></div></details><details><summary>Why does part.as_image() raise UnidentifiedImageError?</summary><div class="a"><p>An SVG part is XML, not a raster image. Passing those bytes to <code>part.as_image()</code> raises <code>UnidentifiedImageError</code> because Pillow cannot identify the format. Keep the SVG bytes and parse the XML; restrict <code>as_image()</code> to the <code>image/png</code> preview part.</p></div></details><details><summary>What timeout should I set?</summary><div class="a"><p>At least 300 seconds for SVG layering. In the Python SDK that is <code>types.HttpOptions(timeout=300_000)</code>, in milliseconds. Google&rsquo;s docs say generation takes minutes, so a short default can end the request before the SVG arrives.</p></div></details><details><summary>Is there a free API tier for Nano Banana 3?</summary><div class="a"><p>No. Google&rsquo;s pricing page lists it as paid-tier only. There is also no separate pricing tier for <code>svg_layering</code>: each embedded raster layer bills as an output image at its resolution tier, the composite preview is free at 0 image tokens, and SVG markup and text bill as output text and thinking tokens.</p></div></details></div>
+
+    </div>
+  </div>
+</section>
+<section class="block tight">
+  <div class="wrap">
+    <p class="note">Technical facts checked against Google's documentation, 9 December 2026. Prices can change.</p>
+  </div>
+</section>
+<section class="block tight">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>You have the file. Now make it yours.</h2>
+        <p>Load the SVG the endpoint returns and edit the text, colours and layer positions in a browser.</p>
+        
+      </div>
+      <a class="btn" href="/svg-layering/">Open the studio</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><b>nano</b>banana<b>3</b></div>
+        <p class="foot-note">An independent field guide to Nano Banana 3 &mdash; what it does, what it costs,
+        and how to keep the layers instead of the flat picture.</p>
+        <p class="foot-note">Not affiliated with Google, DeepMind or Gemini. Some outbound links may be
+        affiliate links; they never change what we recommend.</p>
+      </div>
+      <div>
+        <h4>Start here</h4>
+        <ul>
+          <li><a href="/what-is-nano-banana-3/">What Nano Banana 3 is</a></li>
+          <li><a href="/svg-layering/">The layered SVG studio</a></li>
+          <li><a href="/prompts/">Prompt library</a></li>
+          <li><a href="/templates/">Free poster template</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="/api/">API guide</a></li>
+          <li><a href="/pricing/">Pricing calculator</a></li>
+          <li><a href="/vs/nano-banana-pro/">vs Nano Banana Pro</a></li>
+          <li><a href="/what-is-nano-banana-3/#sources">Sources &amp; updates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Do this first</h4>
+        <ul>
+          <li><a href="/prompts/svg-layered-poster/">The poster prompt</a></li>
+          <li><a href="/assets/svg/vibe-poster.svg" download>Download the SVG</a></li>
+          <li><a href="/prompts/image-to-svg/">Turn a flat image into SVG</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-fine">
+      <span>&copy; 2026 getnanobanana3.com &middot; Updated 9 December 2026</span>
+      <span>Made for people who would rather edit the text than regenerate the poster.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

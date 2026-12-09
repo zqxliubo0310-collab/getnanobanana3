@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana 3 transparent background: sticker prompt</title>
+<meta name="description" content="A working Nano Banana 3 transparent background prompt: six alpha cutouts, the PNG-only settings, the JPEG 400 trap and the phrasing that keeps cutout edges clean.">
+<link rel="canonical" href="https://getnanobanana3.com/prompts/transparent-stickers/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="getnanobanana3">
+<meta property="og:title" content="Nano Banana 3 transparent background: sticker prompt">
+<meta property="og:description" content="A working Nano Banana 3 transparent background prompt: six alpha cutouts, the PNG-only settings, the JPEG 400 trap and the phrasing that keeps cutout edges clean.">
+<meta property="og:url" content="https://getnanobanana3.com/prompts/transparent-stickers/">
+<meta property="og:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nano Banana 3 transparent background: sticker prompt">
+<meta name="twitter:description" content="A working Nano Banana 3 transparent background prompt: six alpha cutouts, the PNG-only settings, the JPEG 400 trap and the phrasing that keeps cutout edges clean.">
+<meta name="twitter:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Nano Banana 3 transparent background sticker prompt","description":"How to get native alpha transparency and a clean sticker pack from Nano Banana 3.","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"getnanobanana3"},"publisher":{"@type":"Organization","name":"getnanobanana3"},"mainEntityOfPage":"https://getnanobanana3.com/prompts/transparent-stickers/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://getnanobanana3.com/"},{"@type":"ListItem","position":2,"name":"Prompts","item":"https://getnanobanana3.com/prompts/"},{"@type":"ListItem","position":3,"name":"Transparent stickers","item":"https://getnanobanana3.com/prompts/transparent-stickers/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does a transparent request return 400 INVALID_ARGUMENT?","acceptedAnswer":{"@type":"Answer","text":"Almost always the mime type. background: TRANSPARENT combined with imageOutputOptions.mimeType: image/jpeg is rejected with HTTP 400 INVALID_ARGUMENT because JPEG has no alpha channel. Pair TRANSPARENT with image/png and the call goes through."}},{"@type":"Question","name":"Do I need to say “transparent background” in the prompt?","acceptedAnswer":{"@type":"Answer","text":"The background parameter does that job. What you should avoid is naming a backdrop at all: Google’s docs warn against “checkerboard”, “white background” and “solid background”, even when negated, because the model tends to paint the noun. Describe the subject as isolated and let the parameter produce the alpha."}},{"@type":"Question","name":"How large is a transparent PNG?","acceptedAnswer":{"@type":"Answer","text":"Large at the top end: Google’s docs put an 8K RGBA PNG at 80–155 MB . For a sticker, a slide icon or a web cutout, 2K is plenty and much easier to move around."}},{"@type":"Question","name":"Can I get separate layers instead of one sticker?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a different recipe. Layer decomposition is prompt-driven — there is no task parameter — and returns one opaque inpainted background plate plus three to six aligned transparent RGBA plates. Leave background at AUTO for the split; TRANSPARENT would strip the background plate you are trying to keep."}}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="getnanobanana3 home"><span><b>nano</b><i>banana</i><b>3</b></span><span class="dot" aria-hidden="true"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li class="nav-item"><a class="nav-link" href="/what-is-nano-banana-3/">What it is</a></li><li class="nav-item"><a class="nav-link" href="/svg-layering/">SVG studio</a></li><li class="nav-item"><a class="nav-link on" href="/prompts/" aria-current="page">Prompts</a></li><li class="nav-item"><a class="nav-link" href="/pricing/">Pricing</a></li><li class="nav-item"><a class="nav-link" href="/api/">API</a></li>
+      <li class="nav-item"><a class="nav-cta" href="/svg-layering/">Open the studio</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/prompts/">Prompts</a><span>/</span><b>Transparent stickers</b></div></nav>
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Recipe 03 · Transparency</p>
+    <h1 class="display">Transparent background stickers, <em>native alpha</em>.</h1>
+    <p class="lede">Nano Banana 3 writes real 4-channel RGBA PNGs: alpha in the file, not a white matte you key out later. Ask for an isolated subject, set <code>background: TRANSPARENT</code>, keep the mime type on <code>image/png</code>, and the prompt does the edge work.</p>
+    <div class="meta"><span>RGBA PNG</span><span>background: TRANSPARENT</span><span>6 stickers</span><span>Checked 9 December 2026</span></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">The prompt</span>
+      <h2 class="sec">Six objects, one sticker sheet</h2>
+      <p>The prompt above the parameter list does one job: it describes six objects as isolated subjects and never
+      mentions the empty space around them.</p>
+    </div>
+    <div class="split">
+      <div>
+        <div class="code"><div class="code-top"><span class="f"><b>prompt</b> STICKERS — six die-cut cutouts</span><button class="copy" type="button" data-copy="#code-9">Copy</button></div><pre><code id="code-9">A set of six die-cut sticker illustrations on a transparent background: a brass compass,
+a glazed ceramic cup, a sun badge, a coffee stamp, a ribbon, and a tiny enamel pin.
+Crisp edges, no drop shadow, no backdrop, isolated subject. Product cutout, studio lighting.</code></pre></div>
+        <p class="note">Google&rsquo;s docs list exactly one model for transparent output:
+        <code>gemini-nano-banana-3</code>. Native alpha is a launch feature, not a post-processing step, so the edge
+        quality is decided at generation time.</p>
+      </div>
+      <div>
+        <div class="aside">
+          <h4>Exact settings</h4>
+          <p><code>background: TRANSPARENT</code> and <code>imageOutputOptions.mimeType: image/png</code>. Those two
+          go together; one without the other either fails or loses the alpha.</p>
+          <p>We used <code>thinking_level: high</code> and <code>image_size: 2K</code>. A 2K PNG handles a sticker
+          sheet cleanly without the file-size pain of 8K.</p>
+          <p><a class="btn small" href="/what-is-nano-banana-3/">What else changed &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Parameters</span>
+      <h2 class="sec">The settings that matter</h2>
+      <p>Transparency has a small parameter surface and one hard failure mode.</p>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Parameter</th><th>What we set</th><th>Why</th></tr></thead><tbody><tr><td><code>background</code></td><td><code>TRANSPARENT</code></td><td>Removes the backdrop and returns a 4-channel RGBA PNG.</td></tr><tr><td><code>imageOutputOptions.mimeType</code></td><td><code>image/png</code></td><td>Required. Transparency with JPEG is rejected with 400 INVALID_ARGUMENT.</td></tr><tr><td><code>thinking_level</code></td><td><code>high</code></td><td>More planning budget for edges and per-subject grouping.</td></tr><tr><td><code>image_size</code></td><td><code>2K</code></td><td>Enough for sticker work without an 80&ndash;155 MB file.</td></tr><tr><td>model</td><td><code>gemini-nano-banana-3</code></td><td>The only model Google&rsquo;s docs list for transparent images.</td></tr></tbody></table></div>
+    <div class="callout warn"><h4>TRANSPARENT plus JPEG is a 400</h4><p>Transparency needs an alpha channel, and JPEG has none. Setting <code>background: TRANSPARENT</code> with <code>imageOutputOptions.mimeType: image/jpeg</code> returns HTTP <b>400 INVALID_ARGUMENT</b> before any generation happens. Pair <code>TRANSPARENT</code> with <code>image/png</code> and the output is always 4-channel RGBA.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Prompt rules</span>
+      <h2 class="sec">Three rules for clean edges</h2>
+      <p>These are the difference between a cutout that composites and one that keeps a ghost of the set.</p>
+    </div>
+    <div class="grid grid-3" style="gap:16px">
+      <div class="card static">
+        <span class="num">R1</span>
+        <h3>Speak in cutouts</h3>
+        <p>Use isolated-subject phrasing: &ldquo;isolated subject&rdquo;, &ldquo;studio product cutout&rdquo;.
+        Describe the object, not the empty space around it.</p>
+      </div>
+      <div class="card static">
+        <span class="num">R2</span>
+        <h3>Never name the matte</h3>
+        <p>Do not write &ldquo;checkerboard&rdquo;, &ldquo;white background&rdquo; or &ldquo;solid
+        background&rdquo;. Google&rsquo;s docs warn against it even when negated &mdash; the model reads the noun,
+        not the &ldquo;no&rdquo;.</p>
+      </div>
+      <div class="card static">
+        <span class="num">R3</span>
+        <h3>Order for decomposition</h3>
+        <p>If you also want plates, list the subjects bottom-to-top so the model stacks them in z-order. For a
+        single sticker that rule does not apply.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">The alpha prompting rules come from Google&rsquo;s docs,
+    <a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/transparent-images">Transparent images</a>.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Use it for</span>
+      <h2 class="sec">What a sticker pack is good for</h2>
+      <p>The point of native alpha is that the cutout is the file &mdash; no third tool between the model and the
+      place the sticker goes.</p>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><b>Messaging and community packs.</b> One prompt yields six pieces in the same style and edge treatment,
+        sized and spaced consistently.</li>
+        <li><b>Die-cut merch.</b> The alpha edge is the cut line. No background removal before the printer sees
+        it.</li>
+        <li><b>Brand stickers and slide icons.</b> Drop them on any colour and they sit correctly, including dark
+        slides.</li>
+        <li><b>Web and email graphics.</b> Transparent PNGs composite over any page background without a square
+        edge.</li>
+        <li><b>UI illustrations.</b> Small objects that need to sit on a card without a box around them.</li>
+      </ul>
+    </div>
+    <div style="margin-top:26px">
+      <div class="callout tip"><h4>Transparency and layer split are different features</h4><p>Transparency returns one RGBA image with the background removed. Layer decomposition is prompt-driven &mdash; there is no <code>task</code> parameter &mdash; and returns one opaque inpainted background plate plus three to six aligned transparent RGBA plates. Leave <code>background</code> at <code>AUTO</code> for the split: <code>TRANSPARENT</code> would strip the background plate you want to keep.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Limits</span>
+      <h2 class="sec">Three limits to plan around</h2>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Limit</th><th>What it means</th></tr></thead><tbody><tr><td>Safety blocks</td><td>Transparent outputs have higher <code>IMAGE_SAFETY</code> and <code>IMAGE_RECITATION</code> block rates. Expect more retries on people and on branded products.</td></tr><tr><td>Colour spill</td><td>Translucent materials &mdash; glass, smoke, steam, water &mdash; can pick up colour from the cut edge.</td></tr><tr><td>File size</td><td>An 8K RGBA PNG can be 80&ndash;155 MB. If the sticker is going on the web, 2K is plenty.</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Questions</span>
+      <h2 class="sec">The honest answers</h2>
+    </div>
+    <div class="wrap-narrow" style="padding:0"><div class="faq"><details><summary>Why does a transparent request return 400 INVALID_ARGUMENT?</summary><div class="a"><p>Almost always the mime type. <code>background: TRANSPARENT</code> combined with <code>imageOutputOptions.mimeType: image/jpeg</code> is rejected with HTTP <b>400 INVALID_ARGUMENT</b> because JPEG has no alpha channel. Pair <code>TRANSPARENT</code> with <code>image/png</code> and the call goes through.</p></div></details><details><summary>Do I need to say “transparent background” in the prompt?</summary><div class="a"><p>The <code>background</code> parameter does that job. What you should avoid is naming a backdrop at all: Google&rsquo;s docs warn against &ldquo;checkerboard&rdquo;, &ldquo;white background&rdquo; and &ldquo;solid background&rdquo;, even when negated, because the model tends to paint the noun. Describe the subject as isolated and let the parameter produce the alpha.</p></div></details><details><summary>How large is a transparent PNG?</summary><div class="a"><p>Large at the top end: Google&rsquo;s docs put an 8K RGBA PNG at <b>80&ndash;155 MB</b>. For a sticker, a slide icon or a web cutout, 2K is plenty and much easier to move around.</p></div></details><details><summary>Can I get separate layers instead of one sticker?</summary><div class="a"><p>Yes, with a different recipe. Layer decomposition is prompt-driven &mdash; there is no <code>task</code> parameter &mdash; and returns one opaque inpainted background plate plus three to six aligned transparent RGBA plates. Leave <code>background</code> at <code>AUTO</code> for the split; <code>TRANSPARENT</code> would strip the background plate you are trying to keep.</p></div></details></div></div>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <p class="note">Fact-checked against Google's documentation, 9 December 2026.</p>
+    <div class="band">
+      <div>
+        <h2>One prompt down. Seven to try.</h2>
+        <p>The library has layered SVG recipes, a flat-file conversion and five inline prompts, each with the parameters that make it work.</p>
+        
+      </div>
+      <a class="btn" href="/prompts/">Back to the prompt library</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><b>nano</b>banana<b>3</b></div>
+        <p class="foot-note">An independent field guide to Nano Banana 3 &mdash; what it does, what it costs,
+        and how to keep the layers instead of the flat picture.</p>
+        <p class="foot-note">Not affiliated with Google, DeepMind or Gemini. Some outbound links may be
+        affiliate links; they never change what we recommend.</p>
+      </div>
+      <div>
+        <h4>Start here</h4>
+        <ul>
+          <li><a href="/what-is-nano-banana-3/">What Nano Banana 3 is</a></li>
+          <li><a href="/svg-layering/">The layered SVG studio</a></li>
+          <li><a href="/prompts/">Prompt library</a></li>
+          <li><a href="/templates/">Free poster template</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="/api/">API guide</a></li>
+          <li><a href="/pricing/">Pricing calculator</a></li>
+          <li><a href="/vs/nano-banana-pro/">vs Nano Banana Pro</a></li>
+          <li><a href="/what-is-nano-banana-3/#sources">Sources &amp; updates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Do this first</h4>
+        <ul>
+          <li><a href="/prompts/svg-layered-poster/">The poster prompt</a></li>
+          <li><a href="/assets/svg/vibe-poster.svg" download>Download the SVG</a></li>
+          <li><a href="/prompts/image-to-svg/">Turn a flat image into SVG</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-fine">
+      <span>&copy; 2026 getnanobanana3.com &middot; Updated 9 December 2026</span>
+      <span>Made for people who would rather edit the text than regenerate the poster.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

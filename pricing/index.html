@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nano Banana 3 pricing — cost per image at 1K, 2K, 4K and 8K</title>
+<meta name="description" content="Nano Banana 3 image pricing: $0.0336 at 1K, $0.0504 at 2K, $0.113 at 4K, $0.3402 at 8K, half in batch. A calculator for real jobs, plus how layered SVG is billed.">
+<link rel="canonical" href="https://getnanobanana3.com/pricing/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F7F4ED">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="getnanobanana3">
+<meta property="og:title" content="Nano Banana 3 pricing — cost per image at 1K, 2K, 4K and 8K">
+<meta property="og:description" content="Nano Banana 3 image pricing: $0.0336 at 1K, $0.0504 at 2K, $0.113 at 4K, $0.3402 at 8K, half in batch. A calculator for real jobs, plus how layered SVG is billed.">
+<meta property="og:url" content="https://getnanobanana3.com/pricing/">
+<meta property="og:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nano Banana 3 pricing — cost per image at 1K, 2K, 4K and 8K">
+<meta name="twitter:description" content="Nano Banana 3 image pricing: $0.0336 at 1K, $0.0504 at 2K, $0.113 at 4K, $0.3402 at 8K, half in batch. A calculator for real jobs, plus how layered SVG is billed.">
+<meta name="twitter:image" content="https://getnanobanana3.com/assets/img/og.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Nano Banana 3 pricing","description":"Per-image costs for Nano Banana 3 with a calculator.","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Organization","name":"getnanobanana3"},"publisher":{"@type":"Organization","name":"getnanobanana3"},"mainEntityOfPage":"https://getnanobanana3.com/pricing/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is an image billed?","acceptedAnswer":{"@type":"Answer","text":"By output tokens, not by picture. Nano Banana 3 image output is $30 per million tokens on the standard tier and $15 on batch. A 1K image consumes 1,120 tokens, a 2K image 1,680, a 4K image 3,780 and an 8K image 11,340 — so the per-image price falls straight out of that."}},{"@type":"Question","name":"Why is 8K almost ten times the price of 1K?","acceptedAnswer":{"@type":"Answer","text":"Because the token count is. 8K (8192×8192) is 11,340 tokens against 1,120 for 1K, roughly ten times the output. If you need one big hero image, that is fine. If you need a hundred thumbnails, 8K is burning money."}},{"@type":"Question","name":"How is a layered SVG billed?","acceptedAnswer":{"@type":"Answer","text":"Google’s pricing page says layered SVG uses the normal text and image rates, with no separate tier. Each embedded raster layer that comes back bills as an image at its resolution; the flattened composite preview is free; and a pure-vector SVG — like the poster on this site — consumes no image tokens at all."}},{"@type":"Question","name":"Does thinking cost anything?","acceptedAnswer":{"@type":"Answer","text":"Thinking tokens are billed at the text output rate ($7.50 per million), not the image rate. Raising the thinking level from medium to high improves layout and text accuracy but adds a small text cost next to the image price."}},{"@type":"Question","name":"Is there a free tier?","acceptedAnswer":{"@type":"Answer","text":"No. Nano Banana 3 is not available on the free API tier. Nano Banana 2 and 2 Lite are (Nano Banana 2 can be tested in Google AI Studio), so they are the cheap route for drafts — but they do not return editable layered SVG."}},{"@type":"Question","name":"What is batch billing?","acceptedAnswer":{"@type":"Answer","text":"The Batch API processes requests asynchronously for 50% of the standard price. It is the right tier for overnight runs: generate 200 covers at 2K for about five dollars instead of ten. It is not for a back-and-forth design session."}}]}</script>
+</head>
+<body>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="getnanobanana3 home"><span><b>nano</b><i>banana</i><b>3</b></span><span class="dot" aria-hidden="true"></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-list" id="nav-list">
+      <li class="nav-item"><a class="nav-link" href="/what-is-nano-banana-3/">What it is</a></li><li class="nav-item"><a class="nav-link" href="/svg-layering/">SVG studio</a></li><li class="nav-item"><a class="nav-link" href="/prompts/">Prompts</a></li><li class="nav-item"><a class="nav-link on" href="/pricing/" aria-current="page">Pricing</a></li><li class="nav-item"><a class="nav-link" href="/api/">API</a></li>
+      <li class="nav-item"><a class="nav-cta" href="/svg-layering/">Open the studio</a></li>
+    </ul>
+  </div>
+</header>
+<main id="main">
+<nav class="crumb" aria-label="Breadcrumb"><div class="wrap"><a href="/">Home</a><span>/</span><b>Pricing</b></div></nav><section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Pricing</p>
+    <h1 class="display">What a picture costs,<br>before you build the feature.</h1>
+    <p class="lede">Image output is $30 per million tokens. Everything else &mdash; resolution, batch, layers, thinking &mdash; is a multiplier on that one number. This page turns it into dollars.</p>
+    <div class="meta"><span>Official prices, 9 Dec 2026</span><span>No free API tier</span><span>Batch is half price</span></div>
+  </div>
+</section>
+<section class="block tight">
+  <div class="wrap">
+    
+<div class="calc" id="cost-calc">
+  <div class="calc-form">
+    <h3>Inputs</h3>
+    <div class="field">
+      <label for="res">Output resolution</label>
+      <select id="res">
+        <option value="1k">1K &mdash; 1024&times;1024</option>
+        <option value="2k" selected>2K &mdash; 2048&times;2048</option>
+        <option value="4k">4K &mdash; 4096&times;4096</option>
+        <option value="8k">8K &mdash; 8192&times;8192</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="count">Images <span class="val" id="count-val">10</span></label>
+      <input type="range" id="count" min="1" max="200" step="1" value="10">
+    </div>
+    <div class="field">
+      <label for="mode">Billing tier</label>
+      <select id="mode">
+        <option value="standard" selected>Standard</option>
+        <option value="batch">Batch &mdash; 50% off</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="layers">Raster layers inside each SVG <span class="val" id="layers-val">0</span></label>
+      <input type="range" id="layers" min="0" max="6" step="1" value="0">
+      <div class="legend">0 for a plain image or a pure-vector SVG; 4 for background + 3 plates.</div>
+    </div>
+    <div class="field">
+      <label for="overhead">SVG markup + thinking tokens</label>
+      <select id="overhead">
+        <option value="none" selected>Ignore (image-only estimate)</option>
+        <option value="light">Light &mdash; about 5,000 tokens</option>
+        <option value="heavy">Heavy &mdash; about 20,000 tokens</option>
+      </select>
+    </div>
+    <p class="note" style="margin-top:2px">Prices from Google&rsquo;s Gemini API pricing page, checked
+    9 December 2026. Estimates only; your invoice is the authority.</p>
+  </div>
+  <div class="calc-out">
+    <div>
+      <div class="big-number" id="total">$0.50</div>
+      <small>estimated total for this run</small>
+    </div>
+    <div class="calc-rows">
+      <div class="calc-row"><span>Per image</span><b id="per-image">$0.0504</b></div>
+      <div class="calc-row"><span>Images</span><b id="images">10</b></div>
+      <div class="calc-row"><span>Output tokens</span><b id="tokens">1,680 img</b></div>
+      <div class="calc-row total"><span id="saving-label">Batch would save</span><b id="saving">$0.25</b></div>
+    </div>
+    <div>
+      <div class="panel-head" style="padding:0 0 10px;border:0;background:none">One image, by resolution</div>
+      <div class="bars" aria-hidden="false">
+        <div class="bar-row" data-bar="1k"><span>1K</span><div class="bar"><i></i></div><span class="v">$0.0336</span></div>
+        <div class="bar-row" data-bar="2k"><span>2K</span><div class="bar"><i></i></div><span class="v">$0.0504</span></div>
+        <div class="bar-row" data-bar="4k"><span>4K</span><div class="bar"><i></i></div><span class="v">$0.113</span></div>
+        <div class="bar-row" data-bar="8k"><span>8K</span><div class="bar"><i></i></div><span class="v">$0.3402</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:4px">The highlighted bar is the resolution above. Batch halves every number
+    on this side of the panel.</p>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">The table</span>
+      <h2 class="sec">Nano Banana 3, per image</h2>
+      <p>Tokens per image are fixed by the output tier; the dollar figure is those tokens at $30 per million.</p>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Output</th><th>Pixels</th><th class="num">Tokens</th><th class="num">Standard</th><th class="num">Batch</th><th class="num">100 images (std)</th></tr></thead><tbody><tr><td>1K</td><td>1024&times;1024</td><td class="num">1,120</td><td class="num">$0.0336</td><td class="num">$0.0168</td><td class="num">$3.36</td></tr><tr><td>2K</td><td>2048&times;2048</td><td class="num">1,680</td><td class="num">$0.0504</td><td class="num">$0.0252</td><td class="num">$5.04</td></tr><tr><td>4K</td><td>4096&times;4096</td><td class="num">3,780</td><td class="num">$0.113</td><td class="num">$0.0567</td><td class="num">$11.30</td></tr><tr><td>8K</td><td>8192&times;8192</td><td class="num">11,340</td><td class="num">$0.3402</td><td class="num">$0.1701</td><td class="num">$34.02</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">Text and thinking output bills separately at $7.50 per million
+    tokens. Input is $1.50 per million (text, image, video). Layered SVG has no separate tier.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">The other models</span>
+      <h2 class="sec">Cheaper, until you need the layers</h2>
+      <p>Nano Banana 2 is the budget option and it has a free tier. It also cannot return an editable layered
+      SVG &mdash; for that you need Nano Banana 3.</p>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Input /1M</th><th class="num">Images /1M</th><th class="num">1K image</th><th class="num">2K image</th><th class="num">4K image</th><th>Free tier</th></tr></thead><tbody><tr><td>Nano Banana 3</td><td class="num">$1.50</td><td class="num">$30</td><td class="num">$0.0336</td><td class="num">$0.0504</td><td class="num">$0.113</td><td><span class="no">No</span></td></tr><tr><td>Nano Banana 2.1</td><td class="num">$1.50</td><td class="num">$30</td><td class="num">$0.0336</td><td class="num">$0.0504</td><td class="num">$0.113</td><td><span class="no">No</span></td></tr><tr><td>Nano Banana 2</td><td class="num">$0.50</td><td class="num">$60</td><td class="num">$0.067</td><td class="num">$0.101</td><td class="num">$0.151</td><td><span class="yes">Yes</span></td></tr><tr><td>Nano Banana 2 Lite</td><td class="num">$0.25</td><td class="num">$30</td><td class="num">$0.0336</td><td class="num">&mdash;</td><td class="num">&mdash;</td><td><span class="yes">Yes</span></td></tr><tr><td>Nano Banana Pro</td><td class="num">$2.00</td><td class="num">$120</td><td class="num">$0.134</td><td class="num">$0.134</td><td class="num">$0.24</td><td><span class="no">No</span></td></tr></tbody></table></div>
+    <p class="note" style="margin-top:14px">Resolutions differ: 2.1 stops at 4K, 2 Lite is 1K only, Pro is 1K&ndash;4K.
+    The full capability matrix is on <a href="/vs/nano-banana-pro/">Nano Banana 3 vs Nano Banana Pro</a>.</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Where the money goes</span>
+      <h2 class="sec">Five things that change the bill</h2>
+    </div>
+    <div class="grid grid-3"><a class="card static" href="/pricing/">
+      <span class="num">01</span>
+      <h3>Resolution</h3>
+      <p>1K to 8K is a tenfold jump in tokens. Pick the smallest tier that survives the largest place the image will appear.</p>
+      <span class="more">Back to the calculator &rarr;</span>
+    </a><a class="card static" href="/pricing/">
+      <span class="num">02</span>
+      <h3>Batch</h3>
+      <p>Half price for asynchronous runs. Perfect for a hundred variants overnight, useless for a live design session.</p>
+      <span class="more">Half price &rarr;</span>
+    </a><a class="card static" href="/svg-layering/">
+      <span class="num">03</span>
+      <h3>Raster layers</h3>
+      <p>A layered SVG bills every embedded raster plate as an image. Four plates at 2K is five image charges, not one.</p>
+      <span class="more">See the layers &rarr;</span>
+    </a><a class="card static" href="/api/">
+      <span class="num">04</span>
+      <h3>Thinking level</h3>
+      <p>High thinking improves text placement and layout accuracy; it adds text-rate tokens, which are cheap next to image tokens.</p>
+      <span class="more">Set thinking_level &rarr;</span>
+    </a><a class="card static" href="/svg-layering/">
+      <span class="num">05</span>
+      <h3>Regenerating</h3>
+      <p>Every retry is a full charge. Editing the layered SVG afterwards is free, which is the whole argument for asking for layers in the first place.</p>
+      <span class="more">Edit instead &rarr;</span>
+    </a></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Worked examples</span>
+      <h2 class="sec">Three real jobs</h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card static">
+        <span class="num">Job A</span>
+        <h3>Ten cover drafts</h3>
+        <p style="color:var(--ink-2)">2K, standard, then pick one and edit its layers for free.</p>
+        <p class="mono" style="font-size:13px;margin-top:auto">10 &times; $0.0504 = <b>$0.50</b></p>
+      </div>
+      <div class="card static">
+        <span class="num">Job B</span>
+        <h3>Two hundred social crops</h3>
+        <p style="color:var(--ink-2)">1K, batch, generated overnight from a template prompt.</p>
+        <p class="mono" style="font-size:13px;margin-top:auto">200 &times; $0.0168 = <b>$3.36</b></p>
+      </div>
+      <div class="card static">
+        <span class="num">Job C</span>
+        <h3>One print hero</h3>
+        <p style="color:var(--ink-2)">8K, standard, with a 2K upscale step if the source is small.</p>
+        <p class="mono" style="font-size:13px;margin-top:auto">1 &times; $0.3402 + upscale = <b>$0.45+</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="block-head">
+      <span class="eyebrow">Questions</span>
+      <h2 class="sec">Money questions, answered</h2>
+    </div>
+    <div class="wrap-narrow" style="padding:0"><div class="faq"><details><summary>How is an image billed?</summary><div class="a"><p>By output tokens, not by picture. Nano Banana 3 image output is <b>$30 per million tokens</b> on the standard tier and <b>$15</b> on batch. A 1K image consumes 1,120 tokens, a 2K image 1,680, a 4K image 3,780 and an 8K image 11,340 &mdash; so the per-image price falls straight out of that.</p></div></details><details><summary>Why is 8K almost ten times the price of 1K?</summary><div class="a"><p>Because the token count is. 8K (8192&times;8192) is 11,340 tokens against 1,120 for 1K, roughly ten times the output. If you need one big hero image, that is fine. If you need a hundred thumbnails, 8K is burning money.</p></div></details><details><summary>How is a layered SVG billed?</summary><div class="a"><p>Google&rsquo;s pricing page says layered SVG uses the normal text and image rates, with no separate tier. Each embedded raster layer that comes back bills as an image at its resolution; the flattened composite preview is free; and a pure-vector SVG &mdash; like the poster on this site &mdash; consumes no image tokens at all.</p></div></details><details><summary>Does thinking cost anything?</summary><div class="a"><p>Thinking tokens are billed at the text output rate ($7.50 per million), not the image rate. Raising the thinking level from medium to high improves layout and text accuracy but adds a small text cost next to the image price.</p></div></details><details><summary>Is there a free tier?</summary><div class="a"><p>No. Nano Banana 3 is not available on the free API tier. Nano Banana 2 and 2 Lite are (Nano Banana 2 can be tested in Google AI Studio), so they are the cheap route for drafts &mdash; but they do not return editable layered SVG.</p></div></details><details><summary>What is batch billing?</summary><div class="a"><p>The Batch API processes requests asynchronously for 50% of the standard price. It is the right tier for overnight runs: generate 200 covers at 2K for about five dollars instead of ten. It is not for a back-and-forth design session.</p></div></details></div></div>
+    <p class="note" style="margin-top:26px">Sources: Google&rsquo;s Gemini API pricing page and the layered-SVG
+    billing note, both retrieved 9 December 2026. <a href="/what-is-nano-banana-3/#sources">Full source list</a>.</p>
+  </div>
+</section>
+
+<section class="block tight">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Cheapest image is the one you don&rsquo;t regenerate.</h2>
+        <p>Ask for layers, edit the text yourself. The studio is free and it never calls the API.</p>
+        
+      </div>
+      <a class="btn" href="/svg-layering/">Open the studio</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><b>nano</b>banana<b>3</b></div>
+        <p class="foot-note">An independent field guide to Nano Banana 3 &mdash; what it does, what it costs,
+        and how to keep the layers instead of the flat picture.</p>
+        <p class="foot-note">Not affiliated with Google, DeepMind or Gemini. Some outbound links may be
+        affiliate links; they never change what we recommend.</p>
+      </div>
+      <div>
+        <h4>Start here</h4>
+        <ul>
+          <li><a href="/what-is-nano-banana-3/">What Nano Banana 3 is</a></li>
+          <li><a href="/svg-layering/">The layered SVG studio</a></li>
+          <li><a href="/prompts/">Prompt library</a></li>
+          <li><a href="/templates/">Free poster template</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Reference</h4>
+        <ul>
+          <li><a href="/api/">API guide</a></li>
+          <li><a href="/pricing/">Pricing calculator</a></li>
+          <li><a href="/vs/nano-banana-pro/">vs Nano Banana Pro</a></li>
+          <li><a href="/what-is-nano-banana-3/#sources">Sources &amp; updates</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Do this first</h4>
+        <ul>
+          <li><a href="/prompts/svg-layered-poster/">The poster prompt</a></li>
+          <li><a href="/assets/svg/vibe-poster.svg" download>Download the SVG</a></li>
+          <li><a href="/prompts/image-to-svg/">Turn a flat image into SVG</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-fine">
+      <span>&copy; 2026 getnanobanana3.com &middot; Updated 9 December 2026</span>
+      <span>Made for people who would rather edit the text than regenerate the poster.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

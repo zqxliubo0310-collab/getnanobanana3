@@ -1,0 +1,10 @@
+# tooling / local artifacts — not part of the site
+shots/
+_preview/
+_test/
+.chrome/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*_deploy/**
